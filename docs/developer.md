@@ -671,6 +671,25 @@ refresh, and before any server/remote-embedding integration. Remove each excepti
 once an applicable fixed release is adopted. Audit failures for other advisories
 remain blocking; do not replace these entries with a blanket ignored audit failure.
 
+The audit also temporarily excludes four advisories affecting `orjson==3.13.0`,
+a dependency of optional Chroma. On 2026-12-11, no fixed release was available.
+These exceptions apply only to the listed advisory IDs:
+
+| Advisory | Risk |
+| --- | --- |
+| [PYSEC-2026-4403](https://github.com/pypa/advisory-database/blob/main/vulns/orjson/PYSEC-2026-4403.yaml) | JSON object key substitution from hash collisions |
+| [PYSEC-2026-4404](https://github.com/pypa/advisory-database/blob/main/vulns/orjson/PYSEC-2026-4404.yaml) | Heap overflow when serializing strings followed by numbers |
+| [PYSEC-2026-4405](https://github.com/pypa/advisory-database/blob/main/vulns/orjson/PYSEC-2026-4405.yaml) | Use-after-free when decoding a released memoryview |
+| [PYSEC-2026-4406](https://github.com/pypa/advisory-database/blob/main/vulns/orjson/PYSEC-2026-4406.yaml) | Heap overflow when serializing nested arrays |
+
+SemCloRe uses Chroma locally and does not directly call orjson, but this does not
+establish that its dependencies cannot exercise affected operations. The exception
+accepts residual risks including process crashes, data exposure and possible code
+execution; embedded use does not eliminate them. Avoid the optional Chroma backend
+when this risk is unacceptable, especially with untrusted input. Review these
+exceptions on dependency updates and remove them when a fixed release is adopted.
+Other advisories remain blocking.
+
 ## Build and installation checks
 
 ```sh

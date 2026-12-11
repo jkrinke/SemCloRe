@@ -129,13 +129,17 @@ jobs:
         with:
           python-version: '3.13'
       - run: python -m pip install pip-audit
-      # Temporary exceptions for embedded Chroma only; see docs/developer.md.
+      # Temporary advisory-specific exceptions; see docs/developer.md.
       - run: >-
           pip-audit -r requirements-tested.txt --no-deps --disable-pip
           --ignore-vuln PYSEC-2026-311
           --ignore-vuln PYSEC-2026-3814
           --ignore-vuln PYSEC-2026-3815
           --ignore-vuln PYSEC-2026-3813
+          --ignore-vuln PYSEC-2026-4403
+          --ignore-vuln PYSEC-2026-4404
+          --ignore-vuln PYSEC-2026-4405
+          --ignore-vuln PYSEC-2026-4406
 
   gate:
     name: assurance
