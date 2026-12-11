@@ -8,7 +8,7 @@ anyio==4.15.1
 ast_serialize==0.13.1
 attrs==26.1.0
 bandit==1.9.4
-bcrypt==5.0.0
+bcrypt==5.1.0
 build==1.6.1
 certifi==2026.10.23
 charset-normalizer==3.5.2
