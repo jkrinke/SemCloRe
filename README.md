@@ -1,4 +1,4 @@
-# SemCloRe
+# <img src="docs/assets/semclore-icon.png" width="48" height="48" align="absmiddle" alt=""> SemCloRe
 
 SemCloRe (*Semantic Clone Detection with Review*) detects code clones and can
 annotate matches with decision-model review. It compares methods, functions or
