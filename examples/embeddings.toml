@@ -1,0 +1,34 @@
+# Select an installed embedding model with `semclore models`.
+# Paths are relative to this configuration file. Change model and endpoint as needed.
+schema_version = 1
+
+[input]
+roots = ["file-demo"]
+
+[extraction]
+min_lines = 1
+
+[representation]
+profile = "comments"
+scope = "body"
+
+[comparison]
+primary = "levenshtein"
+threshold = 0.8
+secondary = ["ollama-cosine", "token-jaccard"]
+
+[measures.ollama-cosine]
+base_url = "http://localhost:11434"
+model = "jina-code-embeddings:1.5b-last"
+batch_size = 32
+concurrency = 1
+timeout_seconds = 600
+max_retries = 2
+truncate = false
+cache_directory = "../.semclore-cache"
+# Optional: dimensions, keep_alive, options, api_key_env, cache_identity.
+
+[report]
+directory = "../embedding-results"
+formats = ["json", "html"]
+include_source = true

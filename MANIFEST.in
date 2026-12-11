@@ -1,0 +1,10 @@
+include README.md pyproject.toml
+recursive-include docs *.md
+recursive-include examples *.toml *.py *.txt
+recursive-include tests *.py *.cjs *.json
+recursive-include scripts *.py
+prune .git
+prune .venv
+prune build
+prune dist
+global-exclude *.py[cod]

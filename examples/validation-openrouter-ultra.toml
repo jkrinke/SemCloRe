@@ -1,0 +1,28 @@
+# Set OPENROUTER_API_KEY, then run:
+# .venv/bin/semclore detect --config examples/validation-openrouter-ultra.toml --output -
+# Sends the synthetic demo's selected snippets to OpenRouter and Liquid.
+# D1 Ultra is currently priced like JEV, not like the cheaper-model example.
+schema_version = 1
+
+[input]
+roots = ["file-demo"]
+
+[extraction]
+min_lines = 1
+
+[representation]
+profile = "comments"
+
+[comparison]
+primary = "exact"
+threshold = 1.0
+target = "functional"
+
+[validation]
+enabled = true
+provider = "openrouter"
+models = ["liquid/d1-ultra"]
+api_key_env = "OPENROUTER_API_KEY"
+question_type = "choice"
+min_probability = 0.5
+max_pairs = 10

@@ -1,0 +1,11 @@
+Are these snippets clones for the stated target? For target=structural, require
+substantial common implementation structure, allowing formatting/comment changes,
+identifier renaming, literal changes and near-miss statement edits. Mere boilerplate,
+similar names/signatures, or isolated common API calls are insufficient. For
+target=functional, require substantial shared core functionality, including shared
+algorithms or partial functionality even with different implementation structure. Being
+in the same domain or manipulating the same data type is insufficient. Compare
+operations, control/data flow, inputs, outputs and side effects. Functional equivalence
+is neither required nor established. Choose uncertain if missing context or heavily
+normalized input prevents a reliable decision. Insufficient evidence is not evidence of
+non-cloning; unavailable helper bodies can require uncertain.

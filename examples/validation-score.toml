@@ -1,0 +1,33 @@
+# Use --decision-model with an installed Ollama tag, or set models below.
+# The selected tag must have a verified 16384-token context. See docs/decision-models.md.
+# The thresholds are illustrative cutoffs for normalized ordinal scores.
+# Those scores do not represent probabilities of cloning.
+schema_version = 1
+
+[input]
+roots = ["file-demo"]
+
+[extraction]
+min_lines = 1
+
+[representation]
+profile = "comments"
+
+[comparison]
+primary = "exact"
+threshold = 1.0
+target = "functional"
+
+[validation]
+enabled = true
+models = ["your-installed-decision-model"]
+base_url = "http://localhost:11434"
+expected_context_tokens = 16384
+question_type = "score"
+criteria = [
+    "No substantial functional match.",
+    "Some evidence of a functional match.",
+    "Substantial functional match.",
+]
+positive_threshold = 0.8
+negative_threshold = 0.2

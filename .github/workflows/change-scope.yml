@@ -1,0 +1,25 @@
+name: change-scope
+on:
+  workflow_call:
+    outputs:
+      full:
+        description: Whether code, dependency and security checks must run
+        value: ${{ jobs.scope.outputs.full }}
+      portability:
+        description: Whether the scheduled/manual portability matrix must run
+        value: ${{ jobs.scope.outputs.portability }}
+permissions:
+  contents: read
+jobs:
+  scope:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      full: ${{ steps.scope.outputs.full }}
+      portability: ${{ steps.scope.outputs.portability }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: scope
+        run: python3 scripts/ci_policy.py scope

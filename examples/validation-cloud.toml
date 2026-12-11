@@ -1,0 +1,26 @@
+# Run: .venv/bin/semclore detect --config examples/validation-cloud.toml --output -
+# Requires an installed decision-capable cloud alias and server authentication.
+# Review sends source to the remote service. No remote context guarantee is made.
+schema_version = 1
+
+[input]
+roots = ["file-demo"]
+
+[extraction]
+min_lines = 1
+
+[representation]
+profile = "comments"
+
+[comparison]
+primary = "exact"
+threshold = 1.0
+target = "functional"
+
+[validation]
+enabled = true
+models = ["clef:27b-cloud"]
+base_url = "http://localhost:11434"
+question_type = "choice"
+min_probability = 0.5
+# Deliberately omit expected_context_tokens: local state cannot verify cloud context.

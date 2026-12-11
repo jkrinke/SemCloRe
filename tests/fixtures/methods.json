@@ -1,0 +1,147 @@
+[
+  {
+    "id": "python_decorated_unicode",
+    "language": "python",
+    "source": "# 😀 a byte offset sentinel\n@mark(\"α\")\nasync def café(x):\n    \"\"\"A string containing # and }.\"\"\"\n    return x + 1\n",
+    "methods": [
+      {"name": "café", "method": "@mark(\"α\")\nasync def café(x):\n    \"\"\"A string containing # and }.\"\"\"\n    return x + 1", "body": "\"\"\"A string containing # and }.\"\"\"\n    return x + 1"}
+    ],
+    "lexical": {"comments": ["# 😀 a byte offset sentinel"], "strings": ["\"α\"", "\"\"\"A string containing # and }.\"\"\""], "identifiers": ["café"]},
+    "parse_error": false
+  },
+  {
+    "id": "python_nested",
+    "language": "python",
+    "source": "def outer(x):\n    def inner(y):\n        return y * 2\n    return inner(x)\n",
+    "methods": [
+      {"name": "outer", "method": "def outer(x):\n    def inner(y):\n        return y * 2\n    return inner(x)", "body": "def inner(y):\n        return y * 2\n    return inner(x)"},
+      {"name": "inner", "method": "def inner(y):\n        return y * 2", "body": "return y * 2"}
+    ],
+    "lexical": {"comments": [], "strings": [], "identifiers": ["outer", "inner"]},
+    "parse_error": false
+  },
+  {
+    "id": "python_crlf_and_one_line",
+    "language": "python",
+    "source": "class Counter:\r\n    def __init__(self): self.value = 0\r\n    def get(self): return self.value\r\n",
+    "methods": [
+      {"name": "__init__", "method": "def __init__(self): self.value = 0", "body": "self.value = 0"},
+      {"name": "get", "method": "def get(self): return self.value", "body": "return self.value"}
+    ],
+    "lexical": {"comments": [], "strings": [], "identifiers": ["Counter", "get"]},
+    "parse_error": false
+  },
+  {
+    "id": "python_leading_body_comment",
+    "language": "python",
+    "source": "def commented(x):\n    # retained in method, before the first statement\n    return x\n",
+    "methods": [
+      {"name": "commented", "method": "def commented(x):\n    # retained in method, before the first statement\n    return x", "body": "return x"}
+    ],
+    "lexical": {"comments": ["# retained in method, before the first statement"], "strings": [], "identifiers": ["commented"]},
+    "parse_error": false
+  },
+  {
+    "id": "python_recovery",
+    "language": "python",
+    "source": "def broken(:\n    return 0\n\ndef intact(x):\n    return x\n",
+    "methods": [{"name": "intact", "method": "def intact(x):\n    return x", "body": "return x"}],
+    "lexical": {"comments": [], "strings": [], "identifiers": ["intact"]},
+    "parse_error": true
+  },
+  {
+    "id": "java_annotations_unicode",
+    "language": "java",
+    "source": "// 😀 UTF-16 and UTF-8 differ here\nclass Trial {\n    @Deprecated\n    public String café() { return \"α // }\"; }\n}\n",
+    "methods": [{"name": "café", "method": "@Deprecated\n    public String café() { return \"α // }\"; }", "body": "{ return \"α // }\"; }"}],
+    "lexical": {"comments": ["// 😀 UTF-16 and UTF-8 differ here"], "strings": ["\"α // }\""], "identifiers": ["café"]},
+    "parse_error": false
+  },
+  {
+    "id": "java_same_line_overloads",
+    "language": "java",
+    "source": "class Pair { int f() { return 0; } int f(int x) { return x; } }\n",
+    "methods": [
+      {"name": "f", "method": "int f() { return 0; }", "body": "{ return 0; }"},
+      {"name": "f", "method": "int f(int x) { return x; }", "body": "{ return x; }"}
+    ],
+    "lexical": {"comments": [], "strings": [], "identifiers": ["Pair", "f"]},
+    "parse_error": false
+  },
+  {
+    "id": "java_constructor_crlf_local",
+    "language": "java",
+    "source": "class Box {\r\n    Box() { }\r\n    void outer() { class Local { int get() { return 2; } } }\r\n}\r\n",
+    "methods": [
+      {"name": "Box", "method": "Box() { }", "body": "{ }"},
+      {"name": "outer", "method": "void outer() { class Local { int get() { return 2; } } }", "body": "{ class Local { int get() { return 2; } } }"},
+      {"name": "get", "method": "int get() { return 2; }", "body": "{ return 2; }"}
+    ],
+    "lexical": {"comments": [], "strings": [], "identifiers": ["Box", "Local"]},
+    "parse_error": false
+  },
+  {
+    "id": "java_abstract_and_lambda",
+    "language": "java",
+    "source": "abstract class Abstract { abstract int absent(); int concrete() { var f = (java.util.function.IntSupplier) () -> 1; return f.getAsInt(); } }\n",
+    "methods": [{"name": "concrete", "method": "int concrete() { var f = (java.util.function.IntSupplier) () -> 1; return f.getAsInt(); }", "body": "{ var f = (java.util.function.IntSupplier) () -> 1; return f.getAsInt(); }"}],
+    "lexical": {"comments": [], "strings": [], "identifiers": ["concrete", "f"]},
+    "parse_error": false
+  },
+  {
+    "id": "java_recovery",
+    "language": "java",
+    "source": "class Broken { int broken( { return 0; } int intact() { return 1; } }\n",
+    "methods": [{"name": "intact", "method": "int intact() { return 1; }", "body": "{ return 1; }"}],
+    "lexical": {"comments": [], "strings": [], "identifiers": ["intact"]},
+    "parse_error": true
+  },
+  {
+    "id": "cpp_unicode_comments",
+    "language": "cpp",
+    "source": "// 😀 offset sentinel\nint café(int x) { /* } */ return x + 1; }\n",
+    "methods": [{"name": "café", "method": "int café(int x) { /* } */ return x + 1; }", "body": "{ /* } */ return x + 1; }"}],
+    "lexical": {"comments": ["// 😀 offset sentinel", "/* } */"], "strings": [], "identifiers": ["café"]},
+    "parse_error": false
+  },
+  {
+    "id": "cpp_template_constructor_crlf",
+    "language": "cpp",
+    "source": "template<class T>\r\nT twice(T x) { return x + x; }\r\nstruct Box { Box() : value(0) {} int get() const { return value; } int value; };\r\n",
+    "methods": [
+      {"name": "twice", "method": "template<class T>\r\nT twice(T x) { return x + x; }", "body": "{ return x + x; }"},
+      {"name": "Box", "method": "Box() : value(0) {}", "body": "{}"},
+      {"name": "get", "method": "int get() const { return value; }", "body": "{ return value; }"}
+    ],
+    "lexical": {"comments": [], "strings": [], "identifiers": ["twice", "get"]},
+    "parse_error": false
+  },
+  {
+    "id": "cpp_preprocessor_and_lambda",
+    "language": "cpp",
+    "source": "#define ONE 1\n#if ENABLED\nint enabled() { return ONE; }\n#else\nint disabled() { return 0; }\n#endif\nint outer() { auto f = []() { return 2; }; return f(); }\n",
+    "methods": [
+      {"name": "enabled", "method": "int enabled() { return ONE; }", "body": "{ return ONE; }"},
+      {"name": "disabled", "method": "int disabled() { return 0; }", "body": "{ return 0; }"},
+      {"name": "outer", "method": "int outer() { auto f = []() { return 2; }; return f(); }", "body": "{ auto f = []() { return 2; }; return f(); }"}
+    ],
+    "lexical": {"comments": [], "strings": [], "identifiers": ["enabled", "disabled", "outer"]},
+    "parse_error": false
+  },
+  {
+    "id": "cpp_declaration_raw_string",
+    "language": "cpp",
+    "source": "int absent(int); const char* text() { return R\"tag(// } α)tag\"; }\n",
+    "methods": [{"name": "text", "method": "const char* text() { return R\"tag(// } α)tag\"; }", "body": "{ return R\"tag(// } α)tag\"; }"}],
+    "lexical": {"comments": [], "strings": ["R\"tag(// } α)tag\""], "identifiers": ["text"]},
+    "parse_error": false
+  },
+  {
+    "id": "cpp_recovery",
+    "language": "cpp",
+    "source": "int broken( { return 0; }\nint intact() { return 1; }\n",
+    "methods": [{"name": "intact", "method": "int intact() { return 1; }", "body": "{ return 1; }"}],
+    "lexical": {"comments": [], "strings": [], "identifiers": ["intact"]},
+    "parse_error": true
+  }
+]

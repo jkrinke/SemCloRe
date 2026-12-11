@@ -1,0 +1,16 @@
+# Run from the product root, substituting a real source directory:
+# .venv/bin/semclore detect ./project --config examples/python-soft-keywords.toml --output -
+# Exact matching here demonstrates normalization, not a calibrated similarity cutoff.
+[input]
+languages = ["python"]
+
+[comparison]
+primary = "exact"
+threshold = 1.0
+
+[extraction]
+min_lines = 1
+
+[representation]
+profile = "blind"
+python_soft_keywords = "syntax"

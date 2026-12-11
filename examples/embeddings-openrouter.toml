@@ -1,0 +1,28 @@
+# Set OPENROUTER_API_KEY, then run:
+# .venv/bin/semclore detect --config examples/embeddings-openrouter.toml --output -
+# This sends source text to OpenRouter. The threshold is an explicit example, not a calibrated default.
+schema_version = 1
+
+[input]
+roots = ["file-demo"]
+
+[extraction]
+min_lines = 1
+
+[representation]
+profile = "comments"
+
+[comparison]
+primary = "openrouter-cosine"
+threshold = 0.8
+
+[measures.openrouter-cosine]
+model = "qwen/qwen3-embedding-8b"
+base_url = "https://openrouter.ai/api/v1"
+api_key_env = "OPENROUTER_API_KEY"
+# This user-assigned cache identity enables local vector reuse; it does not pin remote weights.
+cache_identity = "qwen3-embedding-8b-route-v1"
+
+[report]
+directory = "../openrouter-embedding-results"
+formats = ["json", "html"]

@@ -1,0 +1,33 @@
+# Runnable initial detector configuration. Paths resolve relative to this file.
+schema_version = 1
+
+[input]
+roots = ["../src"]
+languages = ["python"]
+encoding = "utf-8"
+max_file_bytes = 2000000
+
+[comparison]
+unit = "file"
+mode = "within"
+primary = "line-lcs"
+secondary = ["edit-distance", "token-jaccard", "char-ngram-dice"]
+threshold = 0.8
+cross_language = false
+
+[representation]
+profile = "comments"
+# Independent overrides are optional:
+# layout = false
+# strip_comments = true
+# identifiers = "consistent"
+# literals = true
+
+[measures.char-ngram-dice]
+n = 3
+
+[report]
+directory = "../semclore-results"
+include_source = true
+overwrite = false
+groups = "connected-components"

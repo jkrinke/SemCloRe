@@ -1,0 +1,19 @@
+# Safe size pruning for a primary with a proven length bound.
+schema_version = 1
+
+[input]
+roots = ["./file-demo"]
+
+[extraction]
+min_lines = 1
+
+[representation]
+profile = "comments"
+
+[comparison]
+unit = "method"
+primary = "nicad-lcs"
+threshold = 0.3
+
+[candidates]
+strategy = "bounds"

@@ -1,0 +1,29 @@
+# Use --decision-model with an installed Ollama tag, or set models below.
+# The selected tag must have a verified 16384-token context. See docs/decision-models.md.
+schema_version = 1
+
+[input]
+roots = ["file-demo"]
+
+[extraction]
+min_lines = 1
+
+[representation]
+profile = "comments"
+
+[comparison]
+primary = "token-jaccard"
+target = "functional"
+threshold = 0.5
+
+[validation]
+enabled = true
+models = ["your-installed-decision-model"]
+base_url = "http://localhost:11434"
+question_type = "noul"
+expected_context_tokens = 16384
+positive_threshold = 0.8
+negative_threshold = 0.2
+# Review all accepted demo pairs; lower this for selective margin review.
+review_band = 1.0
+record_requests = true

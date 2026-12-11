@@ -1,0 +1,19 @@
+# Run: .venv/bin/semclore detect --config examples/between.toml --output -
+# These two file roots demonstrate between mode without copying fixtures.
+# Substitute two project directories as positional CLI arguments for a real scan.
+schema_version = 1
+
+[input]
+roots = ["file-demo/first.py", "file-demo/second.py"]
+
+[extraction]
+min_lines = 1
+
+[representation]
+profile = "comments"
+
+[comparison]
+mode = "between"
+unit = "method"
+primary = "exact"
+threshold = 1.0

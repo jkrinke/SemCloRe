@@ -1,0 +1,29 @@
+# Use --decision-model with an installed Ollama tag, or set models below.
+schema_version = 1
+
+[input]
+roots = ["file-demo"]
+
+[extraction]
+min_lines = 1
+
+[representation]
+profile = "comments"
+
+[comparison]
+primary = "nicad-lcs"
+threshold = 0.3
+classify_clones = true
+
+[validation]
+enabled = true
+models = ["your-installed-decision-model"]
+base_url = "http://localhost:11434"
+prompt_file = "validation-prompt.txt"
+source = "original"
+min_probability = 0.5
+concurrency = 1
+max_pairs = 1000
+
+[report]
+directory = "../validated-results"

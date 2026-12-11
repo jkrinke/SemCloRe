@@ -1,0 +1,2748 @@
+{
+  "schema_version": 1,
+  "study": "two-target-calibration-v1",
+  "plan_sha256": "4acf794986027fb113d603bdebc2e26285a4262985f9fced1acf26177b669ac7",
+  "status": "complete",
+  "entries": [
+    {
+      "target": "structural",
+      "measure": "nicad-lcs",
+      "profile": "raw",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.5990566037735849,
+      "direction": "<=",
+      "normalization": {
+        "layout": false,
+        "strip_comments": false,
+        "identifiers": "none",
+        "literals": false,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "nicad-lcs",
+      "profile": "raw",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.8539325842696629,
+      "direction": "<=",
+      "normalization": {
+        "layout": false,
+        "strip_comments": false,
+        "identifiers": "none",
+        "literals": false,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "levenshtein",
+      "profile": "raw",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.5372262773722627,
+      "direction": ">=",
+      "normalization": {
+        "layout": false,
+        "strip_comments": false,
+        "identifiers": "none",
+        "literals": false,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "levenshtein",
+      "profile": "raw",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.4113873295910184,
+      "direction": ">=",
+      "normalization": {
+        "layout": false,
+        "strip_comments": false,
+        "identifiers": "none",
+        "literals": false,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "token-jaccard",
+      "profile": "raw",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.5526315789473685,
+      "direction": ">=",
+      "normalization": {
+        "layout": false,
+        "strip_comments": false,
+        "identifiers": "none",
+        "literals": false,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "token-jaccard",
+      "profile": "raw",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.5057471264367817,
+      "direction": ">=",
+      "normalization": {
+        "layout": false,
+        "strip_comments": false,
+        "identifiers": "none",
+        "literals": false,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "char-ngram-dice",
+      "profile": "raw",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.5980498374864572,
+      "direction": ">=",
+      "normalization": {
+        "layout": false,
+        "strip_comments": false,
+        "identifiers": "none",
+        "literals": false,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "char-ngram-dice",
+      "profile": "raw",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.46756756756756757,
+      "direction": ">=",
+      "normalization": {
+        "layout": false,
+        "strip_comments": false,
+        "identifiers": "none",
+        "literals": false,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "tfidf-cosine",
+      "profile": "raw",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.8336878552630405,
+      "direction": ">=",
+      "normalization": {
+        "layout": false,
+        "strip_comments": false,
+        "identifiers": "none",
+        "literals": false,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "tfidf-cosine",
+      "profile": "raw",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.4838021002885361,
+      "direction": ">=",
+      "normalization": {
+        "layout": false,
+        "strip_comments": false,
+        "identifiers": "none",
+        "literals": false,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "line-lcs",
+      "profile": "raw",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.45454545454545453,
+      "direction": ">=",
+      "normalization": {
+        "layout": false,
+        "strip_comments": false,
+        "identifiers": "none",
+        "literals": false,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "line-lcs",
+      "profile": "raw",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.21505376344086022,
+      "direction": ">=",
+      "normalization": {
+        "layout": false,
+        "strip_comments": false,
+        "identifiers": "none",
+        "literals": false,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "ollama-cosine",
+      "profile": "raw",
+      "preserve_calls": "none",
+      "model": "benjaminj/octen-embedding-8b:latest",
+      "model_digest": "0dde0a57edfcd687bad5443802788b283483f4a3fdf582e3328b8cd7441ad6ea",
+      "threshold": 0.7092110112502791,
+      "direction": ">=",
+      "normalization": {
+        "layout": false,
+        "strip_comments": false,
+        "identifiers": "none",
+        "literals": false,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "ollama-cosine",
+      "profile": "raw",
+      "preserve_calls": "none",
+      "model": "benjaminj/octen-embedding-8b:latest",
+      "model_digest": "0dde0a57edfcd687bad5443802788b283483f4a3fdf582e3328b8cd7441ad6ea",
+      "threshold": 0.6093215847805815,
+      "direction": ">=",
+      "normalization": {
+        "layout": false,
+        "strip_comments": false,
+        "identifiers": "none",
+        "literals": false,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "ollama-cosine",
+      "profile": "raw",
+      "preserve_calls": "none",
+      "model": "jina-code-embeddings:1.5b-last",
+      "model_digest": "61be077d1c7ce6cf53683d8c29fcc45858a0c901f247e028ce8782451b377449",
+      "threshold": 0.5560334705033535,
+      "direction": ">=",
+      "normalization": {
+        "layout": false,
+        "strip_comments": false,
+        "identifiers": "none",
+        "literals": false,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "ollama-cosine",
+      "profile": "raw",
+      "preserve_calls": "none",
+      "model": "jina-code-embeddings:1.5b-last",
+      "model_digest": "61be077d1c7ce6cf53683d8c29fcc45858a0c901f247e028ce8782451b377449",
+      "threshold": 0.5888575553184057,
+      "direction": ">=",
+      "normalization": {
+        "layout": false,
+        "strip_comments": false,
+        "identifiers": "none",
+        "literals": false,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "ollama-cosine",
+      "profile": "raw",
+      "preserve_calls": "none",
+      "model": "embeddinggemma-2:740m",
+      "model_digest": "f4981a15b99858ad1f2e0729416e526be7b4f428291b40082b9e4f7b27b5f62f",
+      "threshold": 0.9138554564981253,
+      "direction": ">=",
+      "normalization": {
+        "layout": false,
+        "strip_comments": false,
+        "identifiers": "none",
+        "literals": false,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "ollama-cosine",
+      "profile": "raw",
+      "preserve_calls": "none",
+      "model": "embeddinggemma-2:740m",
+      "model_digest": "f4981a15b99858ad1f2e0729416e526be7b4f428291b40082b9e4f7b27b5f62f",
+      "threshold": 0.8894688585068701,
+      "direction": ">=",
+      "normalization": {
+        "layout": false,
+        "strip_comments": false,
+        "identifiers": "none",
+        "literals": false,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "ollama-cosine",
+      "profile": "raw",
+      "preserve_calls": "none",
+      "model": "qwen3-embedding:8b-q4_K_M",
+      "model_digest": "64b933495768fbd3b87c20583d379728a07471e0c66733a9df87cd1901b3c44b",
+      "threshold": 0.7436367115520276,
+      "direction": ">=",
+      "normalization": {
+        "layout": false,
+        "strip_comments": false,
+        "identifiers": "none",
+        "literals": false,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "ollama-cosine",
+      "profile": "raw",
+      "preserve_calls": "none",
+      "model": "qwen3-embedding:8b-q4_K_M",
+      "model_digest": "64b933495768fbd3b87c20583d379728a07471e0c66733a9df87cd1901b3c44b",
+      "threshold": 0.7441213257014713,
+      "direction": ">=",
+      "normalization": {
+        "layout": false,
+        "strip_comments": false,
+        "identifiers": "none",
+        "literals": false,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "nicad-lcs",
+      "profile": "comments",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.6153846153846154,
+      "direction": "<=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "none",
+        "literals": false,
+        "preserve_calls": "none",
+        "layout_literals": "normalize"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "nicad-lcs",
+      "profile": "comments",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.7972972972972973,
+      "direction": "<=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "none",
+        "literals": false,
+        "preserve_calls": "none",
+        "layout_literals": "normalize"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "levenshtein",
+      "profile": "comments",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.5315198618307426,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "none",
+        "literals": false,
+        "preserve_calls": "none",
+        "layout_literals": "normalize"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "levenshtein",
+      "profile": "comments",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.41267123287671237,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "none",
+        "literals": false,
+        "preserve_calls": "none",
+        "layout_literals": "normalize"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "token-jaccard",
+      "profile": "comments",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.5526315789473685,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "none",
+        "literals": false,
+        "preserve_calls": "none",
+        "layout_literals": "normalize"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "token-jaccard",
+      "profile": "comments",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.5263157894736842,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "none",
+        "literals": false,
+        "preserve_calls": "none",
+        "layout_literals": "normalize"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "char-ngram-dice",
+      "profile": "comments",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.6347826086956522,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "none",
+        "literals": false,
+        "preserve_calls": "none",
+        "layout_literals": "normalize"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "char-ngram-dice",
+      "profile": "comments",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.4945770065075922,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "none",
+        "literals": false,
+        "preserve_calls": "none",
+        "layout_literals": "normalize"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "tfidf-cosine",
+      "profile": "comments",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.8443059509423532,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "none",
+        "literals": false,
+        "preserve_calls": "none",
+        "layout_literals": "normalize"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "tfidf-cosine",
+      "profile": "comments",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.6673182861729485,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "none",
+        "literals": false,
+        "preserve_calls": "none",
+        "layout_literals": "normalize"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "line-lcs",
+      "profile": "comments",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.3761904761904762,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "none",
+        "literals": false,
+        "preserve_calls": "none",
+        "layout_literals": "normalize"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "line-lcs",
+      "profile": "comments",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.21176470588235294,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "none",
+        "literals": false,
+        "preserve_calls": "none",
+        "layout_literals": "normalize"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "ollama-cosine",
+      "profile": "comments",
+      "preserve_calls": "none",
+      "model": "benjaminj/octen-embedding-8b:latest",
+      "model_digest": "0dde0a57edfcd687bad5443802788b283483f4a3fdf582e3328b8cd7441ad6ea",
+      "threshold": 0.7258244739746206,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "none",
+        "literals": false,
+        "preserve_calls": "none",
+        "layout_literals": "normalize"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "ollama-cosine",
+      "profile": "comments",
+      "preserve_calls": "none",
+      "model": "benjaminj/octen-embedding-8b:latest",
+      "model_digest": "0dde0a57edfcd687bad5443802788b283483f4a3fdf582e3328b8cd7441ad6ea",
+      "threshold": 0.6676430701655462,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "none",
+        "literals": false,
+        "preserve_calls": "none",
+        "layout_literals": "normalize"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "ollama-cosine",
+      "profile": "comments",
+      "preserve_calls": "none",
+      "model": "jina-code-embeddings:1.5b-last",
+      "model_digest": "61be077d1c7ce6cf53683d8c29fcc45858a0c901f247e028ce8782451b377449",
+      "threshold": 0.5582977071130728,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "none",
+        "literals": false,
+        "preserve_calls": "none",
+        "layout_literals": "normalize"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "ollama-cosine",
+      "profile": "comments",
+      "preserve_calls": "none",
+      "model": "jina-code-embeddings:1.5b-last",
+      "model_digest": "61be077d1c7ce6cf53683d8c29fcc45858a0c901f247e028ce8782451b377449",
+      "threshold": 0.583287178023829,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "none",
+        "literals": false,
+        "preserve_calls": "none",
+        "layout_literals": "normalize"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "ollama-cosine",
+      "profile": "comments",
+      "preserve_calls": "none",
+      "model": "embeddinggemma-2:740m",
+      "model_digest": "f4981a15b99858ad1f2e0729416e526be7b4f428291b40082b9e4f7b27b5f62f",
+      "threshold": 0.9111639600547671,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "none",
+        "literals": false,
+        "preserve_calls": "none",
+        "layout_literals": "normalize"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "ollama-cosine",
+      "profile": "comments",
+      "preserve_calls": "none",
+      "model": "embeddinggemma-2:740m",
+      "model_digest": "f4981a15b99858ad1f2e0729416e526be7b4f428291b40082b9e4f7b27b5f62f",
+      "threshold": 0.9008425054220394,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "none",
+        "literals": false,
+        "preserve_calls": "none",
+        "layout_literals": "normalize"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "ollama-cosine",
+      "profile": "comments",
+      "preserve_calls": "none",
+      "model": "qwen3-embedding:8b-q4_K_M",
+      "model_digest": "64b933495768fbd3b87c20583d379728a07471e0c66733a9df87cd1901b3c44b",
+      "threshold": 0.72850585874777,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "none",
+        "literals": false,
+        "preserve_calls": "none",
+        "layout_literals": "normalize"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "ollama-cosine",
+      "profile": "comments",
+      "preserve_calls": "none",
+      "model": "qwen3-embedding:8b-q4_K_M",
+      "model_digest": "64b933495768fbd3b87c20583d379728a07471e0c66733a9df87cd1901b3c44b",
+      "threshold": 0.7438718323891009,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "none",
+        "literals": false,
+        "preserve_calls": "none",
+        "layout_literals": "normalize"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "nicad-lcs",
+      "profile": "blind",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.21794871794871795,
+      "direction": "<=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "nicad-lcs",
+      "profile": "blind",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.7368421052631579,
+      "direction": "<=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "levenshtein",
+      "profile": "blind",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.7043771043771043,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "levenshtein",
+      "profile": "blind",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.5436507936507937,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "token-jaccard",
+      "profile": "blind",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.9117647058823529,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "token-jaccard",
+      "profile": "blind",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.8076923076923077,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "char-ngram-dice",
+      "profile": "blind",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.8532731376975169,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "char-ngram-dice",
+      "profile": "blind",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.7777777777777778,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "tfidf-cosine",
+      "profile": "blind",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.9908409536406443,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "tfidf-cosine",
+      "profile": "blind",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.9711457312166626,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "line-lcs",
+      "profile": "blind",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.42045454545454547,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "line-lcs",
+      "profile": "blind",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.3368421052631579,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "ollama-cosine",
+      "profile": "blind",
+      "preserve_calls": "none",
+      "model": "benjaminj/octen-embedding-8b:latest",
+      "model_digest": "0dde0a57edfcd687bad5443802788b283483f4a3fdf582e3328b8cd7441ad6ea",
+      "threshold": 0.908267409280896,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "ollama-cosine",
+      "profile": "blind",
+      "preserve_calls": "none",
+      "model": "benjaminj/octen-embedding-8b:latest",
+      "model_digest": "0dde0a57edfcd687bad5443802788b283483f4a3fdf582e3328b8cd7441ad6ea",
+      "threshold": 0.8035285634105974,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "ollama-cosine",
+      "profile": "blind",
+      "preserve_calls": "none",
+      "model": "jina-code-embeddings:1.5b-last",
+      "model_digest": "61be077d1c7ce6cf53683d8c29fcc45858a0c901f247e028ce8782451b377449",
+      "threshold": 0.9607171727044544,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "ollama-cosine",
+      "profile": "blind",
+      "preserve_calls": "none",
+      "model": "jina-code-embeddings:1.5b-last",
+      "model_digest": "61be077d1c7ce6cf53683d8c29fcc45858a0c901f247e028ce8782451b377449",
+      "threshold": 0.9296195901206286,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "ollama-cosine",
+      "profile": "blind",
+      "preserve_calls": "none",
+      "model": "embeddinggemma-2:740m",
+      "model_digest": "f4981a15b99858ad1f2e0729416e526be7b4f428291b40082b9e4f7b27b5f62f",
+      "threshold": 0.9817487024755901,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "ollama-cosine",
+      "profile": "blind",
+      "preserve_calls": "none",
+      "model": "embeddinggemma-2:740m",
+      "model_digest": "f4981a15b99858ad1f2e0729416e526be7b4f428291b40082b9e4f7b27b5f62f",
+      "threshold": 0.9547831731895001,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "ollama-cosine",
+      "profile": "blind",
+      "preserve_calls": "none",
+      "model": "qwen3-embedding:8b-q4_K_M",
+      "model_digest": "64b933495768fbd3b87c20583d379728a07471e0c66733a9df87cd1901b3c44b",
+      "threshold": 0.9629681650545199,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "ollama-cosine",
+      "profile": "blind",
+      "preserve_calls": "none",
+      "model": "qwen3-embedding:8b-q4_K_M",
+      "model_digest": "64b933495768fbd3b87c20583d379728a07471e0c66733a9df87cd1901b3c44b",
+      "threshold": 0.8849290992625127,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "nicad-lcs",
+      "profile": "blind",
+      "preserve_calls": "capitalized",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.24358974358974358,
+      "direction": "<=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "capitalized"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "nicad-lcs",
+      "profile": "blind",
+      "preserve_calls": "capitalized",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.7368421052631579,
+      "direction": "<=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "capitalized"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "levenshtein",
+      "profile": "blind",
+      "preserve_calls": "capitalized",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.6588516746411484,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "capitalized"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "levenshtein",
+      "profile": "blind",
+      "preserve_calls": "capitalized",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.5432692307692308,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "capitalized"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "token-jaccard",
+      "profile": "blind",
+      "preserve_calls": "capitalized",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.9,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "capitalized"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "token-jaccard",
+      "profile": "blind",
+      "preserve_calls": "capitalized",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.8076923076923077,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "capitalized"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "char-ngram-dice",
+      "profile": "blind",
+      "preserve_calls": "capitalized",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.8518518518518519,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "capitalized"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "char-ngram-dice",
+      "profile": "blind",
+      "preserve_calls": "capitalized",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.7777777777777778,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "capitalized"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "tfidf-cosine",
+      "profile": "blind",
+      "preserve_calls": "capitalized",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.9902154701175704,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "capitalized"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "tfidf-cosine",
+      "profile": "blind",
+      "preserve_calls": "capitalized",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.9747102618509385,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "capitalized"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "line-lcs",
+      "profile": "blind",
+      "preserve_calls": "capitalized",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.7785714285714286,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "capitalized"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "line-lcs",
+      "profile": "blind",
+      "preserve_calls": "capitalized",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.3368421052631579,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "capitalized"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "ollama-cosine",
+      "profile": "blind",
+      "preserve_calls": "capitalized",
+      "model": "benjaminj/octen-embedding-8b:latest",
+      "model_digest": "0dde0a57edfcd687bad5443802788b283483f4a3fdf582e3328b8cd7441ad6ea",
+      "threshold": 0.9337851438089381,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "capitalized"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "ollama-cosine",
+      "profile": "blind",
+      "preserve_calls": "capitalized",
+      "model": "benjaminj/octen-embedding-8b:latest",
+      "model_digest": "0dde0a57edfcd687bad5443802788b283483f4a3fdf582e3328b8cd7441ad6ea",
+      "threshold": 0.8035285634105974,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "capitalized"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "ollama-cosine",
+      "profile": "blind",
+      "preserve_calls": "capitalized",
+      "model": "jina-code-embeddings:1.5b-last",
+      "model_digest": "61be077d1c7ce6cf53683d8c29fcc45858a0c901f247e028ce8782451b377449",
+      "threshold": 0.959375489907269,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "capitalized"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "ollama-cosine",
+      "profile": "blind",
+      "preserve_calls": "capitalized",
+      "model": "jina-code-embeddings:1.5b-last",
+      "model_digest": "61be077d1c7ce6cf53683d8c29fcc45858a0c901f247e028ce8782451b377449",
+      "threshold": 0.9296195901206286,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "capitalized"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "ollama-cosine",
+      "profile": "blind",
+      "preserve_calls": "capitalized",
+      "model": "embeddinggemma-2:740m",
+      "model_digest": "f4981a15b99858ad1f2e0729416e526be7b4f428291b40082b9e4f7b27b5f62f",
+      "threshold": 0.9855647119997607,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "capitalized"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "ollama-cosine",
+      "profile": "blind",
+      "preserve_calls": "capitalized",
+      "model": "embeddinggemma-2:740m",
+      "model_digest": "f4981a15b99858ad1f2e0729416e526be7b4f428291b40082b9e4f7b27b5f62f",
+      "threshold": 0.9547831731895001,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "capitalized"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "ollama-cosine",
+      "profile": "blind",
+      "preserve_calls": "capitalized",
+      "model": "qwen3-embedding:8b-q4_K_M",
+      "model_digest": "64b933495768fbd3b87c20583d379728a07471e0c66733a9df87cd1901b3c44b",
+      "threshold": 0.9592348474795526,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "capitalized"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "ollama-cosine",
+      "profile": "blind",
+      "preserve_calls": "capitalized",
+      "model": "qwen3-embedding:8b-q4_K_M",
+      "model_digest": "64b933495768fbd3b87c20583d379728a07471e0c66733a9df87cd1901b3c44b",
+      "threshold": 0.8849290992625127,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "capitalized"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "nicad-lcs",
+      "profile": "blind",
+      "preserve_calls": "all",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.33043478260869563,
+      "direction": "<=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "all"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "nicad-lcs",
+      "profile": "blind",
+      "preserve_calls": "all",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.7368421052631579,
+      "direction": "<=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "all"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "levenshtein",
+      "profile": "blind",
+      "preserve_calls": "all",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.6910299003322259,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "all"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "levenshtein",
+      "profile": "blind",
+      "preserve_calls": "all",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.5294550810014728,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "all"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "token-jaccard",
+      "profile": "blind",
+      "preserve_calls": "all",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.78125,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "all"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "token-jaccard",
+      "profile": "blind",
+      "preserve_calls": "all",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.6578947368421053,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "all"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "char-ngram-dice",
+      "profile": "blind",
+      "preserve_calls": "all",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.8259109311740891,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "all"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "char-ngram-dice",
+      "profile": "blind",
+      "preserve_calls": "all",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.7292817679558011,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "all"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "tfidf-cosine",
+      "profile": "blind",
+      "preserve_calls": "all",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.9765491484410347,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "all"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "tfidf-cosine",
+      "profile": "blind",
+      "preserve_calls": "all",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.9535166330280209,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "all"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "line-lcs",
+      "profile": "blind",
+      "preserve_calls": "all",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.7741935483870968,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "all"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "line-lcs",
+      "profile": "blind",
+      "preserve_calls": "all",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.3368421052631579,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "all"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "ollama-cosine",
+      "profile": "blind",
+      "preserve_calls": "all",
+      "model": "benjaminj/octen-embedding-8b:latest",
+      "model_digest": "0dde0a57edfcd687bad5443802788b283483f4a3fdf582e3328b8cd7441ad6ea",
+      "threshold": 0.8004094362005972,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "all"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "ollama-cosine",
+      "profile": "blind",
+      "preserve_calls": "all",
+      "model": "benjaminj/octen-embedding-8b:latest",
+      "model_digest": "0dde0a57edfcd687bad5443802788b283483f4a3fdf582e3328b8cd7441ad6ea",
+      "threshold": 0.6888093449719103,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "all"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "ollama-cosine",
+      "profile": "blind",
+      "preserve_calls": "all",
+      "model": "jina-code-embeddings:1.5b-last",
+      "model_digest": "61be077d1c7ce6cf53683d8c29fcc45858a0c901f247e028ce8782451b377449",
+      "threshold": 0.9298871438956505,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "all"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "ollama-cosine",
+      "profile": "blind",
+      "preserve_calls": "all",
+      "model": "jina-code-embeddings:1.5b-last",
+      "model_digest": "61be077d1c7ce6cf53683d8c29fcc45858a0c901f247e028ce8782451b377449",
+      "threshold": 0.8573771874360825,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "all"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "ollama-cosine",
+      "profile": "blind",
+      "preserve_calls": "all",
+      "model": "embeddinggemma-2:740m",
+      "model_digest": "f4981a15b99858ad1f2e0729416e526be7b4f428291b40082b9e4f7b27b5f62f",
+      "threshold": 0.9622900180898782,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "all"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "ollama-cosine",
+      "profile": "blind",
+      "preserve_calls": "all",
+      "model": "embeddinggemma-2:740m",
+      "model_digest": "f4981a15b99858ad1f2e0729416e526be7b4f428291b40082b9e4f7b27b5f62f",
+      "threshold": 0.9476902368396349,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "all"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "ollama-cosine",
+      "profile": "blind",
+      "preserve_calls": "all",
+      "model": "qwen3-embedding:8b-q4_K_M",
+      "model_digest": "64b933495768fbd3b87c20583d379728a07471e0c66733a9df87cd1901b3c44b",
+      "threshold": 0.889524569371249,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "all"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "ollama-cosine",
+      "profile": "blind",
+      "preserve_calls": "all",
+      "model": "qwen3-embedding:8b-q4_K_M",
+      "model_digest": "64b933495768fbd3b87c20583d379728a07471e0c66733a9df87cd1901b3c44b",
+      "threshold": 0.8787789763074653,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "blind",
+        "literals": true,
+        "preserve_calls": "all"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "nicad-lcs",
+      "profile": "consistent",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.7096774193548387,
+      "direction": "<=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "nicad-lcs",
+      "profile": "consistent",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.8055555555555556,
+      "direction": "<=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "levenshtein",
+      "profile": "consistent",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.6994535519125683,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "levenshtein",
+      "profile": "consistent",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.4928104575163399,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "token-jaccard",
+      "profile": "consistent",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.9148936170212766,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "token-jaccard",
+      "profile": "consistent",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.7526881720430108,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "char-ngram-dice",
+      "profile": "consistent",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.7380191693290735,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "char-ngram-dice",
+      "profile": "consistent",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.6448362720403022,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "tfidf-cosine",
+      "profile": "consistent",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.9594927171355886,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "tfidf-cosine",
+      "profile": "consistent",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.8316640051161748,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "line-lcs",
+      "profile": "consistent",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.33587786259541985,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "line-lcs",
+      "profile": "consistent",
+      "preserve_calls": "none",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.25396825396825395,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "ollama-cosine",
+      "profile": "consistent",
+      "preserve_calls": "none",
+      "model": "benjaminj/octen-embedding-8b:latest",
+      "model_digest": "0dde0a57edfcd687bad5443802788b283483f4a3fdf582e3328b8cd7441ad6ea",
+      "threshold": 0.8243176662250661,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "ollama-cosine",
+      "profile": "consistent",
+      "preserve_calls": "none",
+      "model": "benjaminj/octen-embedding-8b:latest",
+      "model_digest": "0dde0a57edfcd687bad5443802788b283483f4a3fdf582e3328b8cd7441ad6ea",
+      "threshold": 0.7125773047880934,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "ollama-cosine",
+      "profile": "consistent",
+      "preserve_calls": "none",
+      "model": "jina-code-embeddings:1.5b-last",
+      "model_digest": "61be077d1c7ce6cf53683d8c29fcc45858a0c901f247e028ce8782451b377449",
+      "threshold": 0.9705287696147699,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "ollama-cosine",
+      "profile": "consistent",
+      "preserve_calls": "none",
+      "model": "jina-code-embeddings:1.5b-last",
+      "model_digest": "61be077d1c7ce6cf53683d8c29fcc45858a0c901f247e028ce8782451b377449",
+      "threshold": 0.9042231631197972,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "ollama-cosine",
+      "profile": "consistent",
+      "preserve_calls": "none",
+      "model": "embeddinggemma-2:740m",
+      "model_digest": "f4981a15b99858ad1f2e0729416e526be7b4f428291b40082b9e4f7b27b5f62f",
+      "threshold": 0.9800992693487207,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "ollama-cosine",
+      "profile": "consistent",
+      "preserve_calls": "none",
+      "model": "embeddinggemma-2:740m",
+      "model_digest": "f4981a15b99858ad1f2e0729416e526be7b4f428291b40082b9e4f7b27b5f62f",
+      "threshold": 0.9451507938961582,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "ollama-cosine",
+      "profile": "consistent",
+      "preserve_calls": "none",
+      "model": "qwen3-embedding:8b-q4_K_M",
+      "model_digest": "64b933495768fbd3b87c20583d379728a07471e0c66733a9df87cd1901b3c44b",
+      "threshold": 0.9365892695878607,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "ollama-cosine",
+      "profile": "consistent",
+      "preserve_calls": "none",
+      "model": "qwen3-embedding:8b-q4_K_M",
+      "model_digest": "64b933495768fbd3b87c20583d379728a07471e0c66733a9df87cd1901b3c44b",
+      "threshold": 0.9112113216776814,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "none"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "nicad-lcs",
+      "profile": "consistent",
+      "preserve_calls": "capitalized",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.32195121951219513,
+      "direction": "<=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "capitalized"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "nicad-lcs",
+      "profile": "consistent",
+      "preserve_calls": "capitalized",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.8055555555555556,
+      "direction": "<=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "capitalized"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "levenshtein",
+      "profile": "consistent",
+      "preserve_calls": "capitalized",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.6985294117647058,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "capitalized"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "levenshtein",
+      "profile": "consistent",
+      "preserve_calls": "capitalized",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.4928104575163399,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "capitalized"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "token-jaccard",
+      "profile": "consistent",
+      "preserve_calls": "capitalized",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.9019607843137255,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "capitalized"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "token-jaccard",
+      "profile": "consistent",
+      "preserve_calls": "capitalized",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.7526881720430108,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "capitalized"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "char-ngram-dice",
+      "profile": "consistent",
+      "preserve_calls": "capitalized",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.7235859124866596,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "capitalized"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "char-ngram-dice",
+      "profile": "consistent",
+      "preserve_calls": "capitalized",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.6448362720403022,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "capitalized"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "tfidf-cosine",
+      "profile": "consistent",
+      "preserve_calls": "capitalized",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.9419387887093921,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "capitalized"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "tfidf-cosine",
+      "profile": "consistent",
+      "preserve_calls": "capitalized",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.8316640051161748,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "capitalized"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "line-lcs",
+      "profile": "consistent",
+      "preserve_calls": "capitalized",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.7064935064935065,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "capitalized"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "line-lcs",
+      "profile": "consistent",
+      "preserve_calls": "capitalized",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.25396825396825395,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "capitalized"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "ollama-cosine",
+      "profile": "consistent",
+      "preserve_calls": "capitalized",
+      "model": "benjaminj/octen-embedding-8b:latest",
+      "model_digest": "0dde0a57edfcd687bad5443802788b283483f4a3fdf582e3328b8cd7441ad6ea",
+      "threshold": 0.8371427717502113,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "capitalized"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "ollama-cosine",
+      "profile": "consistent",
+      "preserve_calls": "capitalized",
+      "model": "benjaminj/octen-embedding-8b:latest",
+      "model_digest": "0dde0a57edfcd687bad5443802788b283483f4a3fdf582e3328b8cd7441ad6ea",
+      "threshold": 0.7107909292437501,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "capitalized"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "ollama-cosine",
+      "profile": "consistent",
+      "preserve_calls": "capitalized",
+      "model": "jina-code-embeddings:1.5b-last",
+      "model_digest": "61be077d1c7ce6cf53683d8c29fcc45858a0c901f247e028ce8782451b377449",
+      "threshold": 0.9769530045199925,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "capitalized"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "ollama-cosine",
+      "profile": "consistent",
+      "preserve_calls": "capitalized",
+      "model": "jina-code-embeddings:1.5b-last",
+      "model_digest": "61be077d1c7ce6cf53683d8c29fcc45858a0c901f247e028ce8782451b377449",
+      "threshold": 0.9042231631197972,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "capitalized"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "ollama-cosine",
+      "profile": "consistent",
+      "preserve_calls": "capitalized",
+      "model": "embeddinggemma-2:740m",
+      "model_digest": "f4981a15b99858ad1f2e0729416e526be7b4f428291b40082b9e4f7b27b5f62f",
+      "threshold": 0.9796080985506037,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "capitalized"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "ollama-cosine",
+      "profile": "consistent",
+      "preserve_calls": "capitalized",
+      "model": "embeddinggemma-2:740m",
+      "model_digest": "f4981a15b99858ad1f2e0729416e526be7b4f428291b40082b9e4f7b27b5f62f",
+      "threshold": 0.9448188431465782,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "capitalized"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "ollama-cosine",
+      "profile": "consistent",
+      "preserve_calls": "capitalized",
+      "model": "qwen3-embedding:8b-q4_K_M",
+      "model_digest": "64b933495768fbd3b87c20583d379728a07471e0c66733a9df87cd1901b3c44b",
+      "threshold": 0.9387792265399799,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "capitalized"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "ollama-cosine",
+      "profile": "consistent",
+      "preserve_calls": "capitalized",
+      "model": "qwen3-embedding:8b-q4_K_M",
+      "model_digest": "64b933495768fbd3b87c20583d379728a07471e0c66733a9df87cd1901b3c44b",
+      "threshold": 0.9112113216776814,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "capitalized"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "nicad-lcs",
+      "profile": "consistent",
+      "preserve_calls": "all",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.3191489361702128,
+      "direction": "<=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "all"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "nicad-lcs",
+      "profile": "consistent",
+      "preserve_calls": "all",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.7954545454545454,
+      "direction": "<=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "all"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "levenshtein",
+      "profile": "consistent",
+      "preserve_calls": "all",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.6775546237033767,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "all"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "levenshtein",
+      "profile": "consistent",
+      "preserve_calls": "all",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.4840961986035687,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "all"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "token-jaccard",
+      "profile": "consistent",
+      "preserve_calls": "all",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.8484848484848485,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "all"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "token-jaccard",
+      "profile": "consistent",
+      "preserve_calls": "all",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.6986301369863014,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "all"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "char-ngram-dice",
+      "profile": "consistent",
+      "preserve_calls": "all",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.7242524916943521,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "all"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "char-ngram-dice",
+      "profile": "consistent",
+      "preserve_calls": "all",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.6304635761589404,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "all"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "tfidf-cosine",
+      "profile": "consistent",
+      "preserve_calls": "all",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.9401593042109299,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "all"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "tfidf-cosine",
+      "profile": "consistent",
+      "preserve_calls": "all",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.8230220242934564,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "all"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "line-lcs",
+      "profile": "consistent",
+      "preserve_calls": "all",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.7224669603524229,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "all"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "line-lcs",
+      "profile": "consistent",
+      "preserve_calls": "all",
+      "model": null,
+      "model_digest": null,
+      "threshold": 0.25396825396825395,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "all"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "ollama-cosine",
+      "profile": "consistent",
+      "preserve_calls": "all",
+      "model": "benjaminj/octen-embedding-8b:latest",
+      "model_digest": "0dde0a57edfcd687bad5443802788b283483f4a3fdf582e3328b8cd7441ad6ea",
+      "threshold": 0.754181082850303,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "all"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "ollama-cosine",
+      "profile": "consistent",
+      "preserve_calls": "all",
+      "model": "benjaminj/octen-embedding-8b:latest",
+      "model_digest": "0dde0a57edfcd687bad5443802788b283483f4a3fdf582e3328b8cd7441ad6ea",
+      "threshold": 0.7029249501120315,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "all"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "ollama-cosine",
+      "profile": "consistent",
+      "preserve_calls": "all",
+      "model": "jina-code-embeddings:1.5b-last",
+      "model_digest": "61be077d1c7ce6cf53683d8c29fcc45858a0c901f247e028ce8782451b377449",
+      "threshold": 0.9513739051016668,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "all"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "ollama-cosine",
+      "profile": "consistent",
+      "preserve_calls": "all",
+      "model": "jina-code-embeddings:1.5b-last",
+      "model_digest": "61be077d1c7ce6cf53683d8c29fcc45858a0c901f247e028ce8782451b377449",
+      "threshold": 0.8620611572267608,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "all"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "ollama-cosine",
+      "profile": "consistent",
+      "preserve_calls": "all",
+      "model": "embeddinggemma-2:740m",
+      "model_digest": "f4981a15b99858ad1f2e0729416e526be7b4f428291b40082b9e4f7b27b5f62f",
+      "threshold": 0.9633867281340341,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "all"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "ollama-cosine",
+      "profile": "consistent",
+      "preserve_calls": "all",
+      "model": "embeddinggemma-2:740m",
+      "model_digest": "f4981a15b99858ad1f2e0729416e526be7b4f428291b40082b9e4f7b27b5f62f",
+      "threshold": 0.9409563173638811,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "all"
+      }
+    },
+    {
+      "target": "structural",
+      "measure": "ollama-cosine",
+      "profile": "consistent",
+      "preserve_calls": "all",
+      "model": "qwen3-embedding:8b-q4_K_M",
+      "model_digest": "64b933495768fbd3b87c20583d379728a07471e0c66733a9df87cd1901b3c44b",
+      "threshold": 0.8907272985576554,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "all"
+      }
+    },
+    {
+      "target": "functional",
+      "measure": "ollama-cosine",
+      "profile": "consistent",
+      "preserve_calls": "all",
+      "model": "qwen3-embedding:8b-q4_K_M",
+      "model_digest": "64b933495768fbd3b87c20583d379728a07471e0c66733a9df87cd1901b3c44b",
+      "threshold": 0.849284040118227,
+      "direction": ">=",
+      "normalization": {
+        "layout": true,
+        "strip_comments": true,
+        "identifiers": "consistent",
+        "literals": true,
+        "preserve_calls": "all"
+      }
+    }
+  ]
+}
