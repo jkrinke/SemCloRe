@@ -2,11 +2,29 @@
 
 import copy
 import json
+import re
 import subprocess
+from pathlib import Path
 
 import pytest
 
 from scripts.ci_policy import JOBS, check_gate, documentation_only, main, revision, scope
+
+
+def test_audit_exceptions_are_limited_to_reviewed_advisories():
+    workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/assurance.yml").read_text(
+        encoding="utf-8"
+    )
+    assert set(re.findall(r"--ignore-vuln\s+(\S+)", workflow)) == {
+        "PYSEC-2026-311",
+        "PYSEC-2026-3813",
+        "PYSEC-2026-3814",
+        "PYSEC-2026-3815",
+        "PYSEC-2026-4403",
+        "PYSEC-2026-4404",
+        "PYSEC-2026-4405",
+        "PYSEC-2026-4406",
+    }
 
 
 @pytest.mark.parametrize(
