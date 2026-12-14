@@ -397,6 +397,31 @@ Python tokenizer character positions have their own explicit conversion. Layout
 runs after lexical edits. The renderer consumes the same lexical plan so identifier
 and literal semantics cannot drift silently between representations.
 
+### TypeScript and TSX grammar for 1.1
+
+The parsing extra and tested requirements pin the same commit of the
+[temporary grammar fork](https://github.com/jkrinke/tree-sitter-typescript/commit/7b739cce275ce46762510e296a2cd18578db0783).
+Its Python distribution identifies itself as `0.23.2+semclore.1` in extraction
+reports. It incorporates upstream changes for import types as array elements
+and generic-call type arguments, literal ampersands in JSX text, and type-only wildcard
+re-exports. The fork commit records all four upstream revisions and their
+corpus tests. Both generated parsers use tree-sitter-cli 0.24.4.
+
+To retire the fork, qualify an official grammar release with
+`tests/test_reported_grammar_cases.py` and the full suite. Update both dependency
+pins and remove the fork-specific audit substitution. The substitution checks
+published advisories for the upstream 0.23.2 base because pip-audit skips direct
+URLs. It cannot assess the additional fork patches.
+
+### C# warning directives at end of file
+
+C# adapter 4 retries a final `#pragma warning restore` or `disable` when the
+native directive has a hidden recovery error and its exposed tokens are clean.
+A single LF is added to the parser input. A clean retry projects node endpoints
+back to the original EOF. If the retry still has errors, restore the original
+parse before considering constructor recovery. Retire the pragma adapter when
+a released grammar passes the EOF, source-fidelity and malformed-input tests.
+
 ### Comparison and plugins
 
 A `Snippet` exposes only occurrence ID, language and comparison text. Plugins must
@@ -695,11 +720,11 @@ Other advisories remain blocking.
 ```sh
 .venv/bin/python -m build
 python3 -m venv /tmp/semclore-install
-/tmp/semclore-install/bin/python -m pip install 'dist/semclore-1.0.0-py3-none-any.whl[parsing,performance]'
+/tmp/semclore-install/bin/python -m pip install 'dist/semclore-1.1.0.dev0-py3-none-any.whl[parsing,performance]'
 /tmp/semclore-install/bin/semclore --version
 /tmp/semclore-install/bin/semclore measures
 python3 -m venv /tmp/semclore-source-install
-/tmp/semclore-source-install/bin/python -m pip install 'dist/semclore-1.0.0.tar.gz[parsing,performance]'
+/tmp/semclore-source-install/bin/python -m pip install 'dist/semclore-1.1.0.dev0.tar.gz[parsing,performance]'
 /tmp/semclore-source-install/bin/semclore --version
 /tmp/semclore-source-install/bin/semclore measures
 ```
