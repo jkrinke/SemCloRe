@@ -49,7 +49,7 @@ def test_original_atoms_spans_and_both_conditional_arms_survive(language, newlin
     assert "#define TRACE" + parameters + gap in normalized
     rendered = render_syntax(source, language, Normalization(strip_comments=True))
     assert "#endif" in rendered and "TRACE" in rendered
-    assert parser.metadata["adapter_version"] == ("23" if language == "cpp" else "7")
+    assert parser.metadata["adapter_version"] == ("24" if language == "cpp" else "7")
 
 
 @pytest.mark.parametrize("language", ["c", "cpp"])
@@ -108,7 +108,7 @@ def test_existing_include_and_string_splice_compatibility_compose(language):
     assert not TreeSitterExtractor(language).analyze(source).diagnostics
 
 
-def test_existing_cpp_comma_compatibility_composes_without_partial_repair():
+def test_empty_macro_repair_preserves_native_cpp_comma():
     source = "#ifdef FLAG\n#define TRACE(...) \n#endif\nint f(int a){return (a=1,2);}"
     assert not TreeSitterExtractor("cpp").analyze(source).diagnostics
 
@@ -339,14 +339,13 @@ def test_classification_roles_match_the_original_no_space_spelling(language, pre
     assert sequences[0] == sequences[1]
 
 
-def test_unresolved_combinations_keep_the_original_diagnostics():
-    from semclore.extraction import _syntax_diagnostics
-
+def test_empty_macro_and_splice_repairs_compose_with_native_comma():
     source = (
         "#ifdef FLAG\n#define TRACE(...) \n#endif\n"
         'int f(int a){const char*s="a\\\r\nb";return (a=1,2);}'
     )
     parser = TreeSitterExtractor("cpp")
-    raw = source.encode()
-    expected = _syntax_diagnostics(parser._parse_view(raw).root_node, raw, "cpp")
-    assert expected and parser.analyze(source).diagnostics == expected
+    analysis = parser.analyze(source)
+    assert not analysis.diagnostics
+    (method,) = analysis.methods
+    assert source.encode()[method.start : method.end] == source.split("\n", 3)[3].encode()

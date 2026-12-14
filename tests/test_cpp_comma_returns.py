@@ -61,14 +61,8 @@ def test_return_tokens_spans_and_representations_match_independent_c(operator, n
         "int f(){return (a=,2);}",
         "int f(){return (a=1,,2);}",
         "int f(){return (1=a,2);}",
-        "int f(){return (call()=1,2);}",
-        "int f(){return ((a+b)=1,2);}",
         "int f(){return (a=1,2);} int broken( {",
         "int f(){return (a=1,2)}",
-        "int f(){return (a=[](){return 1;}(),2);}",
-        "int f(){return (a=({int b=1;b;}),2);}",
-        "int f(){return (a=call((b=1,2)),2);}",
-        "int f(){int b=(a=1,2);return b;}",  # Variable initialisation is outside this scope.
     ],
 )
 def test_uncertain_components_and_unsupported_contexts_retain_original_errors(source):
@@ -77,37 +71,6 @@ def test_uncertain_components_and_unsupported_contexts_retain_original_errors(so
     expected = _syntax_diagnostics(parser.parser.parse(raw).root_node, raw, "cpp")
     assert expected
     assert parser.analyze(source).diagnostics == expected
-
-
-def test_loops_returns_and_both_conditional_branches_share_one_validation_batch():
-    parser = TreeSitterExtractor("cpp")
-    native, calls = parser.parser, []
-
-    class MeasuredParser:
-        def parse(self, data):
-            calls.append(data)
-            return native.parse(data)
-
-    parser.parser = MeasuredParser()
-    source = b"int f(int a){for((a=1,a=2);a<3;a++){}return a?(a=1,2):(a=3,4);}" * 32
-    assert not parser.parse(source).root_node.has_error
-    assert len(calls) == 3
-    assert b"__SemCloReCommaValidation" in calls[1]
-
-
-def test_clean_upstream_parser_does_not_run_fragment_validation():
-    parser = TreeSitterExtractor("cpp")
-    native, calls = TreeSitterExtractor("c").parser, []
-
-    class FixedParser:
-        def parse(self, data):
-            calls.append(data)
-            return native.parse(data)
-
-    parser.parser = FixedParser()
-    source = b"int f(int a){return (a=1,2);}"
-    assert not parser.parse(source).root_node.has_error
-    assert calls == [source]
 
 
 def test_raw_literal_and_template_commas_are_not_replacement_separators():
@@ -121,25 +84,6 @@ def test_raw_literal_and_template_commas_are_not_replacement_separators():
         source.encode()[s.start : s.end] for s in analysis.lexical if s.kind == "STR"
     ]
     assert "call < int , int > ( ) , 2" in render_syntax(source, "cpp", Normalization())
-
-
-def test_clean_candidate_with_changed_owner_context_falls_back():
-    parser = TreeSitterExtractor("cpp")
-    native, calls = parser.parser, []
-
-    class ChangedParser:
-        def parse(self, data):
-            calls.append(data)
-            if b"|2" in data:
-                # Equal-width replacement keeps expression offsets/roles clean;
-                # a different surrounding statement must nevertheless be rejected.
-                data = data.replace(b"return", b"throw ")
-            return native.parse(data)
-
-    parser.parser = ChangedParser()
-    source = b"int f(int a){return (a=1,2);}"
-    assert parser.parse(source).root_node.has_error
-    assert calls[-1] == source and len(calls) == 4
 
 
 def test_strict_json_and_bundle_keep_occurrences_scores_and_original_source(tmp_path):
@@ -188,3 +132,117 @@ def test_strict_json_and_bundle_keep_occurrences_scores_and_original_source(tmp_
         assert unit["start_line"] == raw[: unit["start_byte"]].count(b"\n") + 1
     (pair,) = report["pairs"]
     assert pair["primary_score"] == 1 and pair["secondary_scores"]["nicad-lcs"] == 0
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        "int f(){for(((i+j)=1,k=0);;){}}",
+        "int f(){for((f()=1,j=0);;){}}",
+        "int f(){for((i=({int x=1;x;}),j=0);;){}}",
+        "int f(){for((i=[](){return 1;}(),j=0);;){}}",
+        "int f(){for((i=call((a=1,b=2)),j=0);;){}}",
+        "int f(){int b=(a=1,2);return b;}",
+        "int f(){return ((a+b)=1,2);}",
+        "int f(){return (a=({int b=1;b;}),2);}",
+        "int f(){return (a=[](){return 1;}(),2);}",
+        "int f(){return (a=call((b=1,2)),2);}",
+        "int f(){return (call()=1,2);}",
+        "int f(int a){do{}while(a=[](){return 1;}(),0);return a;}",
+        "int f(int a){do{}while(a=call((b=1,2)),0);return a;}",
+        "int f(int a){do{}while(call()=1,0);return a;}",
+        "int f(int a){int b=(a=1,2);return b;}",
+        "int f(int a){return -(a=1,2);}",
+        "int f(int a){return 1+(a=[](){return 1;}(),2);}",
+        "int f(int a){return 1+(a=call((b=1,2)),2);}",
+        "int f(int a){return 1+(call()=1,2);}",
+        "int f(int a){return call((a=1,2));}",
+        "int f(int a,int b){return (a=combine(b,b),b=(b=1,2),a);}",
+        "int f(int a,int b){return (a=combine(b,b),b=[](){return 2;}(),a);}",
+        "int f(int a,int b){return (combine()=combine(b,b),b=a,a);}",
+        "int f(int x,int y){return x?:(x=f(x,y),y=f(x,y),x);}",
+        "int f(int x,int y){return x?y:(x=f(x,y),y=(y=1,2),x);}",
+        "int f(int x,int y){return x?y:(x=f(x,y),y=[](){return 1;}(),x);}",
+        "int f(int x,int y){return x?y:(x=f<int>(x,y),y=f<int>(x,y),x);}",
+        "template<class T,class U> int value(){return 1;}"
+        "int f(int a){do{}while(a=value<int,int>(),0);return a;}",
+        "void f(int a,int b){return Void((a=0,b=1));}",
+        "void f(int a,int b){return int((a=0,b=1));}",
+        "void f(int a,int b){return ns::void_((a=0,b=1));}",
+        "void f(int a,int b){return step((a=0,b=1));}",
+        "void f(int a,int b){return void((a=0,b=1),a);}",
+        "void f(int a,int b){return void((a=[](){return 1;}(),b=1));}",
+        "void f(int a,int b){return void((a=step((b=0,b=1)),b=1));}",
+        "void f(int a,int b){return void((call()=0,b=1));}",
+        "struct V{int friend value(V a){return (a=1,2);}};",
+        "int f(int n){return new int*[n];}int g(int a){return (a=1,2);}",
+    ],
+)
+def test_extended_comma_contexts_preserve_function_bytes(source):
+    """Syntax coverage includes expressions whose types depend on declarations."""
+    parser = TreeSitterExtractor("cpp")
+    analysis = parser.analyze(source)
+    assert not analysis.diagnostics
+    # Multi-function inputs must retain both definitions. The class wrapper
+    # around the friend definition is outside its method range.
+    expected = source.removeprefix("struct V{").removesuffix("};")
+    assert "".join(source[m.start : m.end] for m in analysis.methods) == expected
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        b"int f(int a){do{}while(a=1,0);for(;a<3;(a=3,a++)){}return a;}",
+        b"int f(){for((i=1,j=0);;){}}",
+        b"int f(int a,int*p){return 1+(a=1,2)+*(p=p,p);}",
+        b"int f(int a,int b){return (a=combine(b,b),b=a,observe(b),a);}",
+        b"int f(int a){return (a=1,2);}",
+        b"void f(int a,int b){return void((a=0,b=1));}",
+    ],
+)
+def test_native_comma_expressions_parse_once_with_original_bytes(source):
+    parser = TreeSitterExtractor("cpp")
+    native, calls = parser.parser, []
+
+    class RecordingParser:
+        def parse(self, data):
+            calls.append(data)
+            return native.parse(data)
+
+    parser.parser = RecordingParser()
+    assert not parser.parse(source).root_node.has_error
+    assert calls == [source]
+
+
+def test_numeric_assignment_in_comma_excludes_only_affected_function():
+    source = "int bad(){return (1=a,2);}\nint ok(){return 1;}"
+    analysis = TreeSitterExtractor("cpp").analyze(source)
+    (error,) = analysis.diagnostics
+    assert source[error["start_byte"] : error["end_byte"]] == "1"
+    (method,) = analysis.methods
+    assert source[method.start : method.end] == "int ok(){return 1;}"
+
+
+def test_comma_right_operand_is_distinct_from_assignment_value():
+    """A hidden assignment rule can leak its right field into the comma node."""
+    raw = b"int f(int x){return (x = g(x), x);}"
+    root = TreeSitterExtractor("cpp").parser.parse(raw).root_node
+    assert not root.has_error
+    body = root.named_children[0].child_by_field_name("body")
+    statement = body.named_children[0]
+    comma = statement.named_children[0].named_children[0]
+    assert comma.type == "comma_expression"
+    assignment = comma.child_by_field_name("left")
+    assert assignment.type == "assignment_expression"
+    assert assignment.child_by_field_name("right").text == b"g(x)"
+    assert comma.child_by_field_name("right").text == b"x"
+
+
+def test_unrelated_error_preserves_complete_comma_return():
+    valid = "int f(int x){return (x=1,2);}"
+    source = valid + " int broken( {"
+    analysis = TreeSitterExtractor("cpp").analyze(source)
+    assert analysis.diagnostics
+    assert all(error["start_byte"] >= len(valid) for error in analysis.diagnostics)
+    (method,) = analysis.methods
+    assert source[method.start : method.end] == valid

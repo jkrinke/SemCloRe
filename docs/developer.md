@@ -72,7 +72,6 @@ secondary prepare/score -> optional clone types / model validation -> reports
 | `csharp_conditional.py` | Removable C# constructor-initialiser batches retaining all conditional arms |
 | `cpp_friend.py` | Removable non-leading C++ friend definition retry preserving original keyword tokens, syntax and spans |
 | `cpp_pointer_array.py` | Removable C++ pointer-array allocation retry with original punctuation leaves and context validation |
-| `cpp_comma.py` | Removable, independently validated C++ comma-expression compatibility for selected controls, returns, conditional branches and parenthesised binary/pointer operands |
 | `python_dialects.py` | Explicit Python 2.7 CST roles and host Python 3 syntax validation |
 | `python_whitespace.py` | Optional Python token spacing and relative block layout |
 | `normalization.py` | Shared lexical edit planning and source-layout normalization |
@@ -197,27 +196,6 @@ conditional branches are evaluated. Clean/upstream-fixed parses bypass the retry
 Remove the helper, import and single retry call site when replacement grammars
 pass the include regression and negative controls directly. Keep the CRCRLF
 view, provenance identities and unrelated error handling when retiring it.
-
-C++ adapter version 5 additionally handles recognised parenthesised comma
-initialisers in otherwise clean `for` statements. `cpp_comma.py` detaches offsets
-and requires every original error to lie in an eligible initialiser. It validates
-the original comma-separated components in one native C++ expression-statement
-batch; the authored wrapper never becomes extraction or comparison evidence.
-Statement/lambda contexts and uncertain assignment targets are excluded. Failed
-validation returns to the original diagnostics rather than repairing the source.
-
-Only after validation does a byte-aligned parser view use a binary separator in
-place of the selected comma tokens to avoid the grammar's fold-expression
-ambiguity. Consumers still read commas from the original snapshot. The replacement
-must be error-free and match every independently validated original token span
-and lexical/call role, plus the original loop, initialiser and control-field bounds.
-A mismatch reparses the original view. Full and validation trees are released
-between stages; component validation is batched and diagnostic coverage uses
-indexed disjoint intervals. Extraction, rendering and classification share this
-entry point. Normalisation/rendering formats and thresholds are unchanged.
-Clean/upstream-fixed parses bypass the helper. Retire its import and isolated
-prepare/parse call site when replacement grammars pass the comma regressions and
-negative controls directly, retaining include compatibility and provenance.
 
 C# adapter version 3 accommodates complete, flat conditional constructor
 initialisers. `csharp_conditional.py` uses failed native literal/comment spans to
@@ -396,6 +374,27 @@ Lexical edits use original byte coordinates and are applied in reverse order.
 Python tokenizer character positions have their own explicit conversion. Layout
 runs after lexical edits. The renderer consumes the same lexical plan so identifier
 and literal semantics cannot drift silently between representations.
+
+### C++ grammar for 1.1
+
+The parsing extra and tested requirements pin a
+[C++ grammar fork](https://github.com/jkrinke/tree-sitter-cpp/commit/d7c3d14db52bc23044719cba228f47846a537cba)
+based on 0.23.4. It backports the parenthesised assignment and comma rule from
+[upstream PR 384](https://github.com/tree-sitter/tree-sitter-cpp/pull/384).
+The assignment rule stays visible before aliasing so field lookups on the
+comma node cannot accidentally select the nested assignment value.
+The installed distribution reports `0.23.4+semclore.1`. C++ adapter 24 uses
+the native tree directly. No fragment validation or comma substitution is
+needed. The grammar accepts arbitrary expressions as assignment targets in
+this context. `_syntax_diagnostics` retains an error for a bare numeric target
+so affected methods remain excluded under the default policy.
+
+Before switching to a released grammar, run `tests/test_cpp_comma*.py`,
+the full suite and installed-package checks. Verify both operand fields on
+`(x = g(x), x)` and preserve the numeric-target controls. Update both pins
+and remove the C++ audit substitution and its count check. The audit covers
+the published 0.23.4 base only. Qualify changed extraction coverage separately
+for new studies and preserve existing snapshots.
 
 ### Python grammar for 1.1
 
@@ -842,7 +841,7 @@ match, and all outside tokens and syntax retain their original roles and bounds.
 A node wrapper exposes each omitted original star as a punctuation leaf for
 rendering and classification. No synthetic text becomes source or comparison data.
 
-The hook follows comma compatibility and precedes empty-macro discovery's outer
+The hook precedes empty-macro discovery's outer
 retry. Unrelated failures and unsupported fragmented recovery remain diagnosed; this does not
 introduce general partial-repair composition. Clean native parses bypass it.
 Remove the isolated module and extraction hook when a released grammar passes the
@@ -885,53 +884,6 @@ This original-context rendering boundary remains necessary even after an upstrea
 grammar fix; remove the keyword workaround independently of that boundary.
 
 
-### Paired-parenthesis C++ comma recovery
-
-`cpp_comma._recovered_statement_plan` accepts only a return/expression statement
-with one native missing `)` and one rejected original final `)`. Native opaque
-atoms and complete byte coverage identify the balanced original outer group.
-The missing token must be at its first outer comma. Delimiter nesting protects
-call/subscript/initializer commas; template arguments stay outside this path.
-Every original native failure still has to fit a disjoint accepted plan.
-
-These plans share `_Plan`, the single native fragment-validation batch and the
-full-file retry with existing complete-group compatibility. Independently parsed
-components establish token bounds/roles and reject obvious non-assignable targets;
-no original syntax token is inferred from the damaged tree. Only outer comma
-bytes change to the existing binary separator in a parser view. Candidate owner,
-group, outside-field and token signatures must match; consumers read original
-commas and delimiters. Failed or unrelated cases retain original diagnostics.
-
-Only error-bearing branches are visited during paired-error discovery. Native
-nodes remain local to preparation/checker scopes and are released before fragment,
-retry or fallback allocations. C++ adapter 13 identifies this recovery's coverage.
-Remove the compatibility module and hook when released grammars pass original-token/span/role,
-renderer/classifier, negative, lifetime and package controls unaided.
-
-### Paired-close conditional alternatives
-
-C++ adapter 14 extends paired-parenthesis discovery only to a returned conditional
-alternative. A failed comma tree can truncate the alternative and its enclosing
-conditional nodes at the first comma. `_conditional_alternative` follows only a
-linear alternative chain with present, clean conditions and consequences. Original
-opaque atoms and balanced delimiters establish the complete group; no delimiter
-is inserted or deleted. The existing independent component batch still validates
-all assignments and token roles before the full-source parser-view retry.
-
-`_Plan.surrounding` stores detached guards for each conditional and the return:
-expected original complete bounds, alternative fields, untouched child contexts
-and original prefix signatures. The retry must satisfy every guard as well as
-normal group signature validation. Truncated native ancestor ends are not treated
-as complete source boundaries. Plans remain tree-free, share the existing batch,
-and release failed native trees before subsequent parses. Source rendering,
-normalization and classification continue to read original comma bytes.
-
-Retire this extension with the isolated comma compatibility call site only when
-replacement grammars pass its authored regression and negative controls directly.
-C extraction remains unchanged. Study consumers must declare the 13->14
-extraction transition and attest accepted conditional-alternative plans instead
-of assuming whole-return owner shapes.
-
 ### Native-clean sized-return friend keyword roles
 
 C++ adapter 15 corrects a native-clean `type_identifier` spelling `friend` at the
@@ -941,7 +893,7 @@ class body, a sized prefix made of native signed/unsigned/short/long tokens, and
 the exact reserved keyword bytes. It does not create syntax or validate C++ type
 binding. Fields, ordinary aliases and opaque atoms do not qualify.
 
-C++ analysis and comma/pointer/friend retry signatures use the same language-aware
+C++ analysis and pointer/friend retry signatures use the same language-aware
 lexical policy. Other adapters keep their original policy. The classifier must
 also exclude this known keyword from its fallback for grammar-specific identifier
 leaves, or it would silently restore the erroneous identifier abstraction after
@@ -1037,31 +989,6 @@ extension together with the isolated pointer-array module/hook when upstream
 passes its fragment, statement-role, opaque-atom, lifetime, negative and installed
 controls unaided. Research must freeze a new package/helper pin before adopting
 the private `_Repair.splits` interface; old snapshots remain unchanged.
-
-
-### Functional void-conversion comma operands
-
-C++ adapter 18 extends the existing isolated `cpp_comma.py` hook to a native
-`call_expression` whose function is the exact clean primitive keyword `void`.
-Require one explicitly parenthesised argument and a direct return/expression
-statement parent. Ordinary calls, other type spellings, multiple arguments and
-other enclosing contexts cannot supply plans. The argument-list owner preserves
-its delimiters; detached `surrounding` guards additionally bind the call's
-arguments field, primitive keyword/prefix and enclosing statement/context.
-Independent component validation and a clean whole-source retry remain mandatory.
-Every original native error must still fit a disjoint accepted group.
-
-The parser view changes only validated original comma bytes to the existing
-binary separator. Original source supplies rendering, normalisation,
-classification, hashes and byte/LF spans; no cast or call wrapper is emitted.
-Plans contain no native handles and share the existing single fragment batch.
-Failed retry checks release all nodes before reparsing original bytes. Native-clean
-parsers bypass discovery. Remove this extension with the comma module/call site
-when released grammars pass the authored positive, negative, context, lifetime,
-original-role/span, renderer/classifier and installed-package controls unaided.
-C7 remains unchanged. Study consumers must freeze a fresh source/package and
-qualify the declared Cpp17->18 coverage transition; old study snapshots must
-not be edited.
 
 
 ### Brace-initialised C++ pointer arrays

@@ -1,6 +1,5 @@
-"""Paired-close recovery in an original conditional alternative."""
+"""C++ comma expressions in conditional alternatives."""
 
-import weakref
 from types import SimpleNamespace
 
 import pytest
@@ -60,12 +59,8 @@ def test_original_conditional_roles_and_representations_match_c(prefix, newline,
         "int f(int x,int y){return x?y:(x=f(x,y),,y=f(x,y),x);}",
         "int f(int x,int y){return x?y:(x=f(x,y),y=f(x,y),x;}",
         "int f(int x,int y){return x?y:(x=f(x,y),y=f(x,y),x));}",
-        "int f(int x,int y){return x?:(x=f(x,y),y=f(x,y),x);}",
         "int f(int x,int y){return x?y:(x=f(x,y),y=f(x,y),x);}int broken( {",
-        "int f(int x,int y){return x?y:(x=f(x,y),y=(y=1,2),x);}",
-        "int f(int x,int y){return x?y:(x=f(x,y),y=[](){return 1;}(),x);}",
         "int f(int*a,int x){return (a[x^(1<<x))];}",
-        "int f(int x,int y){return x?y:(x=f<int>(x,y),y=f<int>(x,y),x);}",
     ],
 )
 def test_invalid_or_unsupported_sources_keep_exact_native_diagnostics(source):
@@ -93,55 +88,7 @@ def test_conditional_prefix_and_components_keep_opaque_literals(atom):
         assert len(cpp.methods) == 1 and cpp.methods[0].end == len(data)
 
 
-def test_old_and_new_contexts_share_a_batch_and_release_native_trees():
-    parser = TreeSitterExtractor("cpp")
-    native = parser.parser
-    previous = []
-    calls = []
-
-    class Tree:
-        def __init__(self, tree):
-            self.root_node = tree.root_node
-
-    class Measured:
-        def parse(self, data):
-            assert not previous or previous[-1]() is None
-            tree = Tree(native.parse(data))
-            previous.append(weakref.ref(tree))
-            calls.append(data)
-            return tree
-
-    parser.parser = Measured()
-    source = (
-        b"int f(int x,int y){for((x=f(x,y),y=x);x;--x){}return x?y:(x=f(x,y),y=f(x,y),x);}" * 64
-    )
-    assert not parser.parse(source).root_node.has_error
-    assert len(calls) == 3
-    # Only parser-view separators change; all calls retain their original commas.
-    assert b"f(x,y)" in calls[-1] and len(calls[-1]) == len(source)
-
-
-@pytest.mark.parametrize("before,after", [(b"x?y:", b"0?y:"), (b"return", b"throw ")])
-def test_changed_ancestor_prefix_is_rejected(before, after):
-    parser = TreeSitterExtractor("cpp")
-    native = parser.parser
-    source = b"int f(int x,int y){return x?y:(x=f(x,y),y=f(x,y),x);}"
-    expected = _syntax_diagnostics(native.parse(source).root_node, source, "cpp")
-    calls = []
-
-    class Changed:
-        def parse(self, data):
-            calls.append(data)
-            if b"|" in data and b"__SemCloReCommaValidation" not in data:
-                data = data.replace(before, after)
-            return native.parse(data)
-
-    parser.parser = Changed()
-    assert parser.analyze(source.decode()).diagnostics == expected
-    assert len(calls) == 4 and calls[-1] == source
-
-
-def test_existing_return_recovery_composes_with_conditional_alternative():
+def test_return_and_conditional_alternative_in_one_file():
     source = (
         "int f(int x,int y){return x?x=f(x,y),y=x,x:(x=f(x,y),y=x,x);}"
         "int g(int x,int y){return x?y:(x=f(x,y),y=f(x,y),x);}"

@@ -33,7 +33,7 @@ def test_prefixed_literals_keep_original_utf8_and_lf_spans(language, prefix):
         assert m.end_line == raw[: m.end - 1].count(b"\n") + 1
         assert raw[m.body_start : m.body_end].startswith(b"{")
     assert literal.encode() in [raw[s.start : s.end] for s in analysis.lexical if s.kind == "STR"]
-    assert parser.metadata["adapter_version"] == ("23" if language == "cpp" else "7")
+    assert parser.metadata["adapter_version"] == ("24" if language == "cpp" else "7")
 
 
 @pytest.mark.parametrize("language", ["c", "cpp"])

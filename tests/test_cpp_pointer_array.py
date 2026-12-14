@@ -65,7 +65,7 @@ def test_original_tokens_roles_spans_rendering_and_classification(newline):
     raw_tokens = classifier.sequences["f"][1]
     assert raw_tokens.count("TOKEN:*") == 5  # return type, local string pointer, allocation
     assert "TOKEN:new" in raw_tokens and 'TOKEN:"a,b"' in raw_tokens
-    assert parser.metadata["adapter_version"] == "23"
+    assert parser.metadata["adapter_version"] == "24"
 
 
 @pytest.mark.parametrize(
@@ -79,7 +79,6 @@ def test_original_tokens_roles_spans_rendering_and_classification(newline):
         "int f(int n){return new (arena) int*[n];}",
         "int f(int n){return new int*[n];}int broken( {",
         "#define EACH(i,n) for(int i=0;i<n;++i)\nint f(int n){EACH(k,n)n+=k;return new int*[n];}",
-        "int f(int n){return new int*[n];}int g(int a){return (a=1,2);}",
         'const char*s="new int*[n]";int broken( {',
         'const char*s=R"tag(new int*[n])tag";int broken( {',
         "/* new int*[n] */ int broken( {",

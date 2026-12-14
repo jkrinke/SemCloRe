@@ -134,6 +134,11 @@ jobs:
       - name: Prepare dependency audit input
         run: |
           awk '
+            /^tree-sitter-cpp @ https:\/\/github[.]com\/jkrinke\/tree-sitter-cpp\// {
+              print "tree-sitter-cpp==0.23.4"
+              cpp_pins++
+              next
+            }
             /^tree-sitter-python @ https:\/\/github[.]com\/jkrinke\/tree-sitter-python\// {
               print "tree-sitter-python==0.25.0"
               python_pins++
@@ -145,7 +150,7 @@ jobs:
               next
             }
             { print }
-            END { if (python_pins != 1 || typescript_pins != 1) exit 1 }
+            END { if (cpp_pins != 1 || python_pins != 1 || typescript_pins != 1) exit 1 }
           ' requirements-tested.txt > "$RUNNER_TEMP/audit-requirements.txt"
       # Temporary advisory-specific exceptions; see docs/developer.md.
       - run: >-

@@ -108,15 +108,9 @@ def test_assignment_operators_inside_binary_operands(operator, side):
         "int f(int a){return 1+(a=,2);}",
         "int f(int a){return 1+(a=1,,2);}",
         "int f(int a){return 1+(1=a,2);}",
-        "int f(int a){return 1+(call()=1,2);}",
         "int f(int*p){return *(p=,p);}",
         "int f(int a){return 1+(a=1,2;}",
         "int f(int a){return 1+(a=1,2);}int bad( {",
-        "int f(int a){return 1+(a=[](){return 1;}(),2);}",
-        "int f(int a){return call((a=1,2));}",  # Direct call arguments are unsupported.
-        "int f(int a){int b=(a=1,2);return b;}",
-        "int f(int a){return -(a=1,2);}",  # Other unary contexts are separate.
-        "int f(int a){return 1+(a=call((b=1,2)),2);}",
     ],
 )
 def test_invalid_opaque_and_unsupported_sources_keep_original_diagnostics(source):
@@ -127,69 +121,10 @@ def test_invalid_opaque_and_unsupported_sources_keep_original_diagnostics(source
     assert parser.analyze(source).diagnostics == expected
 
 
-@pytest.mark.parametrize(
-    "source,before,after",
-    [
-        (b"int f(int a){return x+(a=1,2);}", b"x+(", b"x-("),
-        (b"int f(int a){return x+(a=1,2);}", b"x+(", b"1+("),
-        (b"int f(int a){return x+(a=1,2);}", b"x+(a=1|2)", b"(a=1|2)+x"),
-        (b"int f(int*p){return *(p=p,p);}", b"*(", b"&("),
-        (b"int f(int*p){return *(p=p,p);}", b"*(", b"+("),
-    ],
-)
-def test_clean_retry_with_changed_operator_sibling_or_field_falls_back(source, before, after):
-    parser = TreeSitterExtractor("cpp")
-    native, calls = parser.parser, []
-
-    class ChangedParser:
-        def parse(self, data):
-            calls.append(data)
-            if b"|2" in data or b"|p" in data:
-                # Equal-width changes leave the group token signature intact.
-                # The enclosing operator, sibling and field checks must reject them.
-                assert before in data and len(before) == len(after)
-                data = data.replace(before, after)
-            return native.parse(data)
-
-    parser.parser = ChangedParser()
-    assert parser.parse(source).root_node.has_error
-    assert calls[-1] == source and len(calls) == 4
-
-
-def test_disjoint_operand_plans_use_one_validation_batch():
-    parser = TreeSitterExtractor("cpp")
-    native, calls = parser.parser, []
-
-    class MeasuredParser:
-        def parse(self, data):
-            calls.append(data)
-            return native.parse(data)
-
-    parser.parser = MeasuredParser()
-    source = b"int f(int a,int*p){return (a=1,2)+(a=3,4)+*(p=p,p);}"
-    assert not parser.parse(source).root_node.has_error
-    assert len(calls) == 3 and b"__SemCloReCommaValidation" in calls[1]
-
-
 def test_nested_binary_owners_with_the_same_start_keep_their_full_identity():
     # Left-associative chains have an inner and outer binary owner starting at
     # the same token. The outer right operand must not be looked up on the inner.
     assert_original_roles_and_spans("int f(int a,int b,int c){return a&&b&&(c=1,2);}")
-
-
-def test_upstream_clean_grammar_bypasses_operand_repair():
-    parser = TreeSitterExtractor("cpp")
-    native, calls = TreeSitterExtractor("c").parser, []
-
-    class FixedParser:
-        def parse(self, data):
-            calls.append(data)
-            return native.parse(data)
-
-    parser.parser = FixedParser()
-    source = b"int f(int a,int*p){return 1+(a=1,2)+*(p=p,p);}"
-    assert not parser.parse(source).root_node.has_error
-    assert calls == [source]
 
 
 def test_template_delimiters_and_raw_literal_contents_are_preserved():

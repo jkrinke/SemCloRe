@@ -37,7 +37,7 @@ def test_complete_include_paths_keep_original_method_and_lexical_spans(
     atoms = [raw[span.start : span.end] for span in analysis.lexical]
     assert b"/* retained */" in atoms
     assert '"café"'.encode() in atoms
-    assert parser.metadata["adapter_version"] == ("23" if language == "cpp" else "7")
+    assert parser.metadata["adapter_version"] == ("24" if language == "cpp" else "7")
 
 
 @pytest.mark.parametrize("prefix", ["", "\xef\xbb\xbf", "/* first\nlast */ "])

@@ -17,7 +17,6 @@ from dataclasses import dataclass
 from importlib import metadata
 
 from semclore.c_crlf_splices import parse_c_crlf_splices, prepare_c_crlf_splices
-from semclore.cpp_comma import parse_cpp_comma, prepare_cpp_comma
 from semclore.cpp_conditional_label import (
     parse_cpp_conditional_label,
     prepare_cpp_conditional_label,
@@ -247,7 +246,7 @@ class TreeSitterExtractor:
             self.metadata: dict = {
                 "backend": "tree-sitter",
                 "adapter_version": {
-                    "cpp": "23",
+                    "cpp": "24",
                     "c": "7",
                     "python": "3",
                     "rust": "3",
@@ -352,8 +351,8 @@ class TreeSitterExtractor:
         if self.language in {"c", "cpp"}:
             repair = prepare_empty_macros(data, tree.root_node)
             if repair is not None:
-                # Discovery detaches offsets only. The retry uses existing include,
-                # string-splice and comma validation, without re-entering this hook.
+                # Discovery detaches offsets only. The retry uses existing include
+                # and string-splice validation, without re-entering this hook.
                 del tree
                 return parse_empty_macros(self._parse_view, data, repair)
         return tree
@@ -378,13 +377,6 @@ class TreeSitterExtractor:
                 # validation nor the retry retains the failed full native tree.
                 del tree
                 return parse_c_crlf_splices(self.parser, data, splice_plans)
-        if self.language == "cpp":
-            plans = prepare_cpp_comma(data, tree.root_node, _cpp_lexical_spans)
-            if plans:
-                # Plans contain detached offsets/tokens only; release the full
-                # failed tree before validating fragments or retrying the file.
-                del tree
-                return parse_cpp_comma(self.parser, data, plans, _cpp_lexical_spans)
         if self.language == "cpp":
             repair = prepare_cpp_pointer_array(data, tree.root_node, _cpp_lexical_spans)
             if repair is not None:
@@ -756,6 +748,24 @@ def _syntax_diagnostics(root, data: bytes, language: str) -> tuple[dict, ...]:
                     "location_precision": "enclosing-node",
                 }
             )
+        elif language == "cpp" and node.type == "comma_expression":
+            # The fold-expression rule permits any expression as the assignment
+            # target here. A bare number cannot be assigned to, whereas a call
+            # or overloaded operator can return a reference.
+            left = node.child_by_field_name("left")
+            if left is not None and left.type == "assignment_expression":
+                target = left.child_by_field_name("left")
+                if target is not None and target.type == "number_literal":
+                    diagnostics.append(
+                        {
+                            "severity": "error",
+                            "reason": "invalid assignment target",
+                            "node_type": target.type,
+                            "start_byte": target.start_byte,
+                            "end_byte": target.end_byte,
+                            "start_line": data.count(b"\n", 0, target.start_byte) + 1,
+                        }
+                    )
         elif language == "python" and node.type == "function_definition":
             body = node.child_by_field_name("body")
             if body is not None and not any(

@@ -60,17 +60,10 @@ def test_control_tokens_roles_and_original_spans_match_c(operator, newline, cont
         "int f(int a){do{}while(a=,0);return a;}",
         "int f(int a){do{}while(a=1,,0);return a;}",
         "int f(int a){do{}while(1=a,0);return a;}",
-        "int f(int a){do{}while(call()=1,0);return a;}",
         "int f(int a){do{}while(a=1,0)return a;}",
         "int f(int a){for(;a<3;(a=,0)){}return a;}",
         "int f(int a){for(;a<3;(a=1,0){}return a;}",
         "int f(int a){do{}while(a=1,0);return a;}int bad( {",
-        "int f(int a){do{}while(a=call((b=1,2)),0);return a;}",
-        "int f(int a){do{}while(a=[](){return 1;}(),0);return a;}",
-        # Recovery exposes multiple named children, rather than a complete
-        # expression group. Keep this opaque template-call shape diagnostic.
-        "template<class T,class U> int value(){return 1;}"
-        "int f(int a){do{}while(a=value<int,int>(),0);return a;}",
         "#define REP(i,n) for(int i=0;i<n;++i)\nint f(int a){REP(i,3){}do{}while(a=1,0);return a;}",
     ],
 )
@@ -80,56 +73,6 @@ def test_bad_components_mixed_errors_and_unsupported_operands_keep_diagnostics(s
     expected = _syntax_diagnostics(parser.parser.parse(raw).root_node, raw, "cpp")
     assert expected
     assert parser.analyze(source).diagnostics == expected
-
-
-def test_all_supported_contexts_share_a_single_validation_batch():
-    parser = TreeSitterExtractor("cpp")
-    native, calls = parser.parser, []
-
-    class MeasuredParser:
-        def parse(self, data):
-            calls.append(data)
-            return native.parse(data)
-
-    parser.parser = MeasuredParser()
-    source = b"int f(int a){for((a=1,a=2);a<3;(a=3,a++)){}do{}while(a=1,0);return(a=1,2);}"
-    assert not parser.parse(source).root_node.has_error
-    assert len(calls) == 3 and b"__SemCloReCommaValidation" in calls[1]
-
-
-@pytest.mark.parametrize("replacement", [b"while    ", b"do; while"])
-def test_clean_candidate_with_changed_loop_owner_or_body_falls_back(replacement):
-    parser = TreeSitterExtractor("cpp")
-    native, calls = parser.parser, []
-
-    class ChangedParser:
-        def parse(self, data):
-            calls.append(data)
-            if b"|0" in data:
-                # Preserve condition positions but change the owner/body syntax;
-                # clean parsing alone must not authorise this different context.
-                data = data.replace(b"do{}while", replacement)
-            return native.parse(data)
-
-    parser.parser = ChangedParser()
-    source = b"int f(int a){do{}while(a=1,0);return a;}"
-    assert parser.parse(source).root_node.has_error
-    assert calls[-1] == source and len(calls) == 4
-
-
-def test_control_compatibility_bypasses_an_upstream_clean_parser():
-    parser = TreeSitterExtractor("cpp")
-    native, calls = TreeSitterExtractor("c").parser, []
-
-    class FixedParser:
-        def parse(self, data):
-            calls.append(data)
-            return native.parse(data)
-
-    parser.parser = FixedParser()
-    source = b"int f(int a){do{}while(a=1,0);for(;a<3;(a=3,a++)){}return a;}"
-    assert not parser.parse(source).root_node.has_error
-    assert calls == [source]
 
 
 def test_template_and_raw_literal_commas_stay_original_in_loop_controls():

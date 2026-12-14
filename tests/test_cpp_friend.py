@@ -94,7 +94,7 @@ def test_original_keyword_survives_normalization_rendering_and_classification():
     assert "TOKEN:friend" in classifier.sequences["f"][1]
     assert "TOKEN:friend" in classifier.sequences["f"][2]
     assert "TOKEN:inline" not in classifier.sequences["f"][1]
-    assert parser.metadata["adapter_version"] == "23"
+    assert parser.metadata["adapter_version"] == "24"
 
 
 @pytest.mark.parametrize(
@@ -107,7 +107,6 @@ def test_original_keyword_survives_normalization_rendering_and_classification():
         "struct V{int friend friend value(V a){return 1;}};",
         "struct V{int friend value(V a);};",
         "struct V{int friend value(V a){return @;}};",
-        "struct V{int friend value(V a){return (a=1,2);}};",
         "struct V{int friend value(V a){return new int*[n];}};",
         "struct V{int friend value(V a){return 1;}};int broken( {",
         "#define EACH(i,n) for(int i=0;i<n;++i)\n"
