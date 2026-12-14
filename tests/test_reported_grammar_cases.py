@@ -175,3 +175,41 @@ def test_python2_call_unpacking(tmp_path, capsys):
     assert code == 0 and not report["diagnostics"]
     (unit,) = report["units"]
     check_unit(unit, method + "\n", method)
+
+
+@pytest.mark.parametrize("quote", ['"', "'"])
+@pytest.mark.parametrize(
+    "query",
+    [
+        "a=1&b=2&c=3",
+        "a=1&amp;b=2&amp;c=3",
+        "a=1&#38;b=2",
+        "a=1&&b=2&",
+        "a&<!--",
+        "a&//path",
+        "a&&amp;b",
+    ],
+)
+def test_tsx_quoted_attribute_ampersands(tmp_path, capsys, quote, query):
+    url = f"https://example.org/?{query}"
+    method = (
+        "export function Link() {\n"
+        '  const label = "café";\n'
+        f"  return <a href={quote}{url}{quote} title={quote}Go{quote}>{{label}}</a>;\n"
+        "}"
+    )
+    source = f"// café\n{method}\n"
+    code, report = extract(tmp_path, capsys, "tsx", source)
+    assert code == 0 and not report["diagnostics"]
+    (unit,) = report["units"]
+    check_unit(unit, source, method)
+    code, report = extract(tmp_path, capsys, "tsx", source, "--file", "--strip-comments")
+    assert code == 0 and not report["diagnostics"]
+    assert method in report["units"][0]["comparison_text"]
+
+
+@pytest.mark.parametrize("attribute", ['"a&b', "'a&b", '"a&b" title='])
+def test_tsx_malformed_attribute_remains_partial(tmp_path, capsys, attribute):
+    source = f"function Link() {{ return <a href={attribute}>Go</a>; }}"
+    code, report = extract(tmp_path, capsys, "tsx", source)
+    assert code == 3 and report["diagnostics"]

@@ -416,12 +416,15 @@ for published advisories.
 ### TypeScript and TSX grammar for 1.1
 
 The parsing extra and tested requirements pin the same commit of the
-[temporary grammar fork](https://github.com/jkrinke/tree-sitter-typescript/commit/7b739cce275ce46762510e296a2cd18578db0783).
-Its Python distribution identifies itself as `0.23.2+semclore.1` in extraction
+[temporary grammar fork](https://github.com/jkrinke/tree-sitter-typescript/commit/6d21f71749ae1c412dbcf83c104e440f24fa4a96).
+Its Python distribution identifies itself as `0.23.2+semclore.2` in extraction
 reports. It incorporates upstream changes for import types as array elements
 and generic-call type arguments, literal ampersands in JSX text, and type-only wildcard
-re-exports. The fork commit records all four upstream revisions and their
-corpus tests. Both generated parsers use tree-sitter-cli 0.24.4.
+re-exports. The [initial fork commit](https://github.com/jkrinke/tree-sitter-typescript/commit/7b739cce275ce46762510e296a2cd18578db0783)
+records the four upstream revisions and their corpus tests. The TSX grammar
+also accepts raw ampersands in single- and double-quoted attributes. Complete
+HTML references retain their own nodes. No URL escaping or byte rewriting
+is needed in SemCloRe. Both parsers use tree-sitter-cli 0.24.4.
 
 To retire the fork, qualify an official grammar release with
 `tests/test_reported_grammar_cases.py` and the full suite. Update both dependency

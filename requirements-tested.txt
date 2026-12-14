@@ -98,7 +98,7 @@ tree-sitter-java==0.23.5
 tree-sitter-javascript==0.25.0
 tree-sitter-python @ https://github.com/jkrinke/tree-sitter-python/archive/9cae2084a66d068f6541df13902ede47a0cc75f1.tar.gz
 tree-sitter-rust==0.24.2
-tree-sitter-typescript @ https://github.com/jkrinke/tree-sitter-typescript/archive/7b739cce275ce46762510e296a2cd18578db0783.tar.gz
+tree-sitter-typescript @ https://github.com/jkrinke/tree-sitter-typescript/archive/6d21f71749ae1c412dbcf83c104e440f24fa4a96.tar.gz
 truststore==0.10.5
 typer==0.27.3
 typing-inspection==0.4.4
