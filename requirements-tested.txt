@@ -89,7 +89,7 @@ stevedore==5.9.1
 tenacity==9.2.1
 tokenizers==0.23.3
 tqdm==4.70.1
-tree-sitter==0.26.0
+tree-sitter==0.27.0
 tree-sitter-c==0.24.2
 tree-sitter-c-sharp==0.23.5
 tree-sitter-cpp==0.23.4

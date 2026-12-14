@@ -19,7 +19,7 @@ indexing = ["chromadb==1.5.9"]
 performance = ["rapidfuzz>=3.14", "numpy>=2"]
 parsing = [
     "parso==0.7.1",
-    "tree-sitter==0.26.0",
+    "tree-sitter==0.27.0",
     "tree-sitter-python @ https://github.com/jkrinke/tree-sitter-python/archive/9cae2084a66d068f6541df13902ede47a0cc75f1.tar.gz",
     "tree-sitter-java==0.23.5",
     "tree-sitter-cpp==0.23.4",
