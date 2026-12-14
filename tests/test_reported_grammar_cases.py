@@ -209,7 +209,7 @@ def test_tsx_quoted_attribute_ampersands(tmp_path, capsys, quote, query):
     (file_unit,) = report["units"]
     assert file_unit["comparison_text"] == f" \n{method}\n"
     assert (file_unit["start_byte"], file_unit["end_byte"]) == (0, len(source.encode()))
-    assert report["run"]["extractors"]["typescript:tsx"]["grammar_version"] == "0.23.2+semclore.2"
+    assert report["run"]["extractors"]["typescript:tsx"]["grammar_version"] == "0.23.2+semclore.3"
 
 
 @pytest.mark.parametrize("attribute", ['"a&b', "'a&b", '"a&b" title='])
@@ -240,6 +240,9 @@ def test_tsx_malformed_attribute_remains_partial(tmp_path, capsys, attribute):
         "&",
         "?a=1&b=2&c=3",
         "x&<!--",
+        "& <!--",
+        "&\n<!--",
+        "/*&amp;*/",
         "a\n b",
         "a && b",
         "&amp;&",
@@ -283,3 +286,45 @@ def test_tsx_raw_ampersand_does_not_consume_character_references():
             references.append(node.text)
         nodes.extend(reversed(node.named_children))
     assert references == [b"&amp;", b"&#x26;", b"&#X26;", b"&AMP;"]
+
+
+@pytest.mark.parametrize("quote", ['"', "'"])
+@pytest.mark.parametrize(
+    "url",
+    [
+        "//example.org/a.js",
+        "https://example.org/a.js",
+        "//example.org/a.js?a=1&b=2",
+        "//example.org/a.js?a=1&amp;b=2",
+        "a&amp;//example.org/a.js",
+    ],
+)
+def test_tsx_protocol_relative_url_keeps_following_attribute(tmp_path, capsys, quote, url):
+    """A comment token must not swallow the closing quote or the next attribute."""
+    value = f"{quote}{url}{quote}"
+    method = f'export const Demo = () => <Script src={value} crossOrigin="anonymous" />;'
+    source = f"// café\n{method}\n"
+    code, report = extract(tmp_path, capsys, "tsx", source)
+    assert code == 0 and not report["diagnostics"]
+    (unit,) = report["units"]
+    check_unit(unit, source, method)
+
+    analysis = TreeSitterExtractor("typescript", variant="tsx").analyze(source)
+    raw = source.encode()
+    assert [raw[s.start : s.end] for s in analysis.lexical if s.kind == "STR"] == [
+        value.encode(),
+        b'"anonymous"',
+    ]
+    code, report = extract(tmp_path, capsys, "tsx", source, "--file", "--strip-comments")
+    assert code == 0 and not report["diagnostics"]
+    assert report["units"][0]["comparison_text"] == f" \n{method}\n"
+
+
+def test_tsx_protocol_relative_url_does_not_hide_real_comments():
+    source = '<Script src="//cdn.example/a.js" />; // outside\n/* after */'
+    root = TreeSitterExtractor("typescript", variant="tsx").parser.parse(source.encode()).root_node
+    assert not root.has_error
+    assert [node.text for node in root.named_children if node.type == "comment"] == [
+        b"// outside",
+        b"/* after */",
+    ]
