@@ -35,6 +35,7 @@ from semclore.cpp_spliced_name import parse_cpp_spliced_name, prepare_cpp_splice
 from semclore.cpp_stream_macros import prepare_stream_macro, recover_stream_macro
 from semclore.cpp_unbraced_if import parse_cpp_unbraced_if, prepare_cpp_unbraced_if
 from semclore.csharp_conditional import parse_csharp_conditional, prepare_csharp_conditional
+from semclore.csharp_pragma import needs_pragma_newline, parse_final_pragma
 from semclore.empty_macro import parse_empty_macros, prepare_empty_macros
 from semclore.include_whitespace import include_whitespace_view
 from semclore.java_underscore import parse_java_underscore, prepare_java_underscore
@@ -250,7 +251,7 @@ class TreeSitterExtractor:
                     "c": "7",
                     "python": "3",
                     "rust": "3",
-                    "c_sharp": "3",
+                    "c_sharp": "4",
                 }.get(language, "2"),
                 "language": language,
                 "runtime_version": metadata.version("tree-sitter"),
@@ -433,6 +434,12 @@ class TreeSitterExtractor:
                 del tree
                 return parse_rust_whitespace(self.parser, data, edits)
         if self.language == "c_sharp":
+            if needs_pragma_newline(tree.root_node, data):
+                del tree
+                tree = parse_final_pragma(self.parser, data)
+                if not tree.root_node.has_error:
+                    return tree
+                # A second diagnostic can still qualify for the constructor adapter.
             plans = prepare_csharp_conditional(data, tree.root_node, _lexical_spans)
             if plans:
                 del tree  # Plans retain only offsets; batch trees may now allocate.

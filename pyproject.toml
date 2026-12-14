@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "semclore"
-version = "1.0.0"
+version = "1.1.0.dev0"
 description = "An independent, extensible method-level clone detector"
 readme = "README.md"
 license = "MIT"
@@ -25,7 +25,7 @@ parsing = [
     "tree-sitter-cpp==0.23.4",
     "tree-sitter-c==0.24.2",
     "tree-sitter-javascript==0.25.0",
-    "tree-sitter-typescript==0.23.2",
+    "tree-sitter-typescript @ https://github.com/jkrinke/tree-sitter-typescript/archive/7b739cce275ce46762510e296a2cd18578db0783.tar.gz",
     "tree-sitter-c-sharp==0.23.5",
     "tree-sitter-go==0.25.0",
     "tree-sitter-rust==0.24.2",

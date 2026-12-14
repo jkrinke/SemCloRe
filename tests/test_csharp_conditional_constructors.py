@@ -181,7 +181,7 @@ def test_clean_and_upstream_fixed_parses_bypass_probe_batches():
     parser.parser = Fixed()
     assert parser.parse(source_with().encode()) is clean
     assert len(calls) == 1
-    assert parser.metadata["adapter_version"] == "3"
+    assert parser.metadata["adapter_version"] == "4"
 
 
 def test_native_trees_are_released_between_all_batches():
