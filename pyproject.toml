@@ -25,7 +25,7 @@ parsing = [
     "tree-sitter-cpp @ https://github.com/jkrinke/tree-sitter-cpp/archive/d7c3d14db52bc23044719cba228f47846a537cba.tar.gz",
     "tree-sitter-c==0.24.2",
     "tree-sitter-javascript==0.25.0",
-    "tree-sitter-typescript @ https://github.com/jkrinke/tree-sitter-typescript/archive/7b739cce275ce46762510e296a2cd18578db0783.tar.gz",
+    "tree-sitter-typescript @ https://github.com/jkrinke/tree-sitter-typescript/archive/6d21f71749ae1c412dbcf83c104e440f24fa4a96.tar.gz",
     "tree-sitter-c-sharp==0.23.5",
     "tree-sitter-go==0.25.0",
     "tree-sitter-rust==0.24.2",
