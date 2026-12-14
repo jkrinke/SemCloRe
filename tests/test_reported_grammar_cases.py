@@ -188,6 +188,7 @@ def test_python2_call_unpacking(tmp_path, capsys):
         "a&<!--",
         "a&//path",
         "a&&amp;b",
+        "q=café&x=1",
     ],
 )
 def test_tsx_quoted_attribute_ampersands(tmp_path, capsys, quote, query):
@@ -205,11 +206,80 @@ def test_tsx_quoted_attribute_ampersands(tmp_path, capsys, quote, query):
     check_unit(unit, source, method)
     code, report = extract(tmp_path, capsys, "tsx", source, "--file", "--strip-comments")
     assert code == 0 and not report["diagnostics"]
-    assert method in report["units"][0]["comparison_text"]
+    (file_unit,) = report["units"]
+    assert file_unit["comparison_text"] == f" \n{method}\n"
+    assert (file_unit["start_byte"], file_unit["end_byte"]) == (0, len(source.encode()))
+    assert report["run"]["extractors"]["typescript:tsx"]["grammar_version"] == "0.23.2+semclore.2"
 
 
 @pytest.mark.parametrize("attribute", ['"a&b', "'a&b", '"a&b" title='])
 def test_tsx_malformed_attribute_remains_partial(tmp_path, capsys, attribute):
     source = f"function Link() {{ return <a href={attribute}>Go</a>; }}"
     code, report = extract(tmp_path, capsys, "tsx", source)
-    assert code == 3 and report["diagnostics"]
+    assert code == 3 and report["run"]["status"] == "partial"
+    assert not report["units"]
+    error = report["diagnostics"][0]
+    assert error["reason"] == "parse error" and error["node_type"] == "ERROR"
+    assert 0 <= error["start_byte"] < error["end_byte"] <= len(source.encode())
+
+
+@pytest.mark.parametrize("quote", ['"', "'"])
+@pytest.mark.parametrize(
+    "value",
+    [
+        "",
+        " ",
+        "é",
+        " & ",
+        "x & y",
+        "x&2",
+        "x&amp;y",
+        "a&#x26;b",
+        "a&#38;b",
+        "&&",
+        "&",
+        "?a=1&b=2&c=3",
+        "x&<!--",
+        "a\n b",
+        "a && b",
+        "&amp;&",
+        "&amp;&amp;",
+        "a&unknown;b",
+        "a//b",
+        "a/*c*/b",
+        "a&b&c",
+        "a& b",
+        "a&=2",
+        "a&foo",
+        "a&é",
+        "a&0",
+        "a& #",
+    ],
+)
+def test_tsx_attribute_boundaries(quote, value):
+    """Keep whitespace, punctuation and comment-like text inside the attribute."""
+    method = (
+        f'export function Link() {{ return <a href={quote}{value}{quote} title="link">Go</a>; }}'
+    )
+    analysis = TreeSitterExtractor("typescript", variant="tsx").analyze(method)
+    assert not analysis.diagnostics
+    (region,) = analysis.methods
+    assert (region.start, region.end) == (0, len(method.encode()))
+    strings = [
+        method.encode()[span.start : span.end] for span in analysis.lexical if span.kind == "STR"
+    ]
+    assert strings == [f"{quote}{value}{quote}".encode(), b'"link"']
+
+
+def test_tsx_raw_ampersand_does_not_consume_character_references():
+    parser = TreeSitterExtractor("typescript", variant="tsx")
+    source = b"""<a title="it's &raw&&amp;&#x26;&#X26;&AMP;" />;"""
+    root = parser.parser.parse(source).root_node
+    assert not root.has_error
+    nodes, references = [root], []
+    while nodes:
+        node = nodes.pop()
+        if node.type == "html_character_reference":
+            references.append(node.text)
+        nodes.extend(reversed(node.named_children))
+    assert references == [b"&amp;", b"&#x26;", b"&#X26;", b"&AMP;"]
