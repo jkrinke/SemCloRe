@@ -397,6 +397,23 @@ Python tokenizer character positions have their own explicit conversion. Layout
 runs after lexical edits. The renderer consumes the same lexical plan so identifier
 and literal semantics cannot drift silently between representations.
 
+### Python grammar for 1.1
+
+The parsing extra and tested requirements use a
+[Python grammar fork](https://github.com/jkrinke/tree-sitter-python/commit/9cae2084a66d068f6541df13902ede47a0cc75f1)
+identified in extraction reports as `0.25.0+semclore.1`. It backports the
+[starred-expression fix](https://github.com/tree-sitter/tree-sitter-python/commit/652c52c5e659d29f73d5bff7e42ceee559d00bc0)
+onto the 0.25.0 release. Tree-sitter CLI 0.25.9 generated the parser. The
+change lets a star in an expression consume its full operand, including the
+multiplication in `return *[None] * 3, *items`.
+
+To retire this fork, run `tests/test_reported_grammar_cases.py` and the full
+suite with an official release. Verify extraction in the default and explicit
+Python dialects, the multiplication subtree, and rejection of malformed operands.
+Update both dependency pins and remove the Python-specific audit substitution
+and count check. While the fork is pinned, CI audits the upstream 0.25.0 base
+for published advisories.
+
 ### TypeScript and TSX grammar for 1.1
 
 The parsing extra and tested requirements pin the same commit of the

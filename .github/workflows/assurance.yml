@@ -129,18 +129,23 @@ jobs:
         with:
           python-version: '3.13'
       - run: python -m pip install pip-audit
-      # pip-audit skips direct URLs. Check the fork's upstream base against
+      # pip-audit skips direct URLs. Check the forks' upstream versions against
       # published advisories while the installation jobs use the actual archive.
       - name: Prepare dependency audit input
         run: |
           awk '
+            /^tree-sitter-python @ https:\/\/github[.]com\/jkrinke\/tree-sitter-python\// {
+              print "tree-sitter-python==0.25.0"
+              python_pins++
+              next
+            }
             /^tree-sitter-typescript @ https:\/\/github[.]com\/jkrinke\/tree-sitter-typescript\// {
               print "tree-sitter-typescript==0.23.2"
-              replaced++
+              typescript_pins++
               next
             }
             { print }
-            END { if (replaced != 1) exit 1 }
+            END { if (python_pins != 1 || typescript_pins != 1) exit 1 }
           ' requirements-tested.txt > "$RUNNER_TEMP/audit-requirements.txt"
       # Temporary advisory-specific exceptions; see docs/developer.md.
       - run: >-

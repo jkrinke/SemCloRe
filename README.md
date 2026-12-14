@@ -19,7 +19,7 @@ python3 -m venv .venv
 .venv/bin/semclore --help
 ```
 
-The 1.1 development parsing extra builds its pinned TypeScript/TSX grammar
+The 1.1 development parsing extra builds its pinned Python and TypeScript/TSX grammars
 from source and requires a C11 compiler and Python development headers.
 
 For development, add `dev`; for Chroma, add `indexing`. Dependencies can be installed
