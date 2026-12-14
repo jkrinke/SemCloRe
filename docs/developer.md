@@ -386,12 +386,12 @@ comma node cannot accidentally select the nested assignment value.
 The installed distribution reports `0.23.4+semclore.1`. C++ adapter 24 uses
 the native tree directly. No fragment validation or comma substitution is
 needed. The grammar accepts arbitrary expressions as assignment targets in
-this context. `_syntax_diagnostics` retains an error for a bare numeric target
+this context. `_syntax_diagnostics` diagnoses built-in literal and `this` targets
 so affected methods remain excluded under the default policy.
 
 Before switching to a released grammar, run `tests/test_cpp_comma*.py`,
 the full suite and installed-package checks. Verify both operand fields on
-`(x = g(x), x)` and preserve the numeric-target controls. Update both pins
+`(x = g(x), x)` and preserve the invalid-target controls. Update both pins
 and remove the C++ audit substitution and its count check. The audit covers
 the published 0.23.4 base only. Qualify changed extraction coverage separately
 for new studies and preserve existing snapshots.

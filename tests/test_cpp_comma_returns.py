@@ -210,15 +210,31 @@ def test_native_comma_expressions_parse_once_with_original_bytes(source):
             return native.parse(data)
 
     parser.parser = RecordingParser()
-    assert not parser.parse(source).root_node.has_error
+    assert not parser.analyze(source.decode()).diagnostics
     assert calls == [source]
 
 
-def test_numeric_assignment_in_comma_excludes_only_affected_function():
-    source = "int bad(){return (1=a,2);}\nint ok(){return 1;}"
+@pytest.mark.parametrize(
+    "literal",
+    [
+        "1",
+        "'c'",
+        '"s"',
+        'R"(abc)"',
+        '"a" "b"',
+        "true",
+        "false",
+        "nullptr",
+        "this",
+    ],
+)
+@pytest.mark.parametrize("wrapper", ["{}", "(( /* target */ {}))"])
+def test_invalid_comma_target_excludes_only_affected_function(literal, wrapper):
+    target = wrapper.format(literal)
+    source = f"int bad(){{return ({target}=a,2);}}\nint ok(){{return 1;}}"
     analysis = TreeSitterExtractor("cpp").analyze(source)
     (error,) = analysis.diagnostics
-    assert source[error["start_byte"] : error["end_byte"]] == "1"
+    assert source[error["start_byte"] : error["end_byte"]] == literal
     (method,) = analysis.methods
     assert source[method.start : method.end] == "int ok(){return 1;}"
 
@@ -227,6 +243,7 @@ def test_comma_right_operand_is_distinct_from_assignment_value():
     """A hidden assignment rule can leak its right field into the comma node."""
     raw = b"int f(int x){return (x = g(x), x);}"
     root = TreeSitterExtractor("cpp").parser.parse(raw).root_node
+    assert TreeSitterExtractor("cpp").metadata["grammar_version"] == "0.23.4+semclore.1"
     assert not root.has_error
     body = root.named_children[0].child_by_field_name("body")
     statement = body.named_children[0]

@@ -295,8 +295,8 @@ expressions beginning with an assignment directly. For example, in
 nested calls, lambda expressions and conditional branches. Extraction,
 rendering and classification use the original punctuation and byte ranges.
 
-SemCloRe reports a bare numeric assignment target such as `(1 = x, x)`
-as an error. Calls and overloaded operators can return references. Syntax
+In this comma context, SemCloRe diagnoses assignments to built-in literals
+or `this`, including parenthesised targets such as `((1) = x, x)`. Calls and overloaded operators can return references. Syntax
 acceptance alone does not establish type correctness. This change applies
 only to C++ and leaves locked study snapshots unchanged.
 

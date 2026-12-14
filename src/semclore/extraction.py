@@ -714,6 +714,36 @@ def _recover_python_regions(root, data, dialect, methods, lexical, diagnostics):
     )
 
 
+def _cpp_invalid_comma_target(comma):
+    """Reject impossible targets exposed by the permissive fold-expression rule.
+
+    Only inspect the assignment that starts the comma expression. A call,
+    overloaded operator or user-defined literal can return a reference.
+    """
+    left = comma.child_by_field_name("left")
+    if left is None or left.type != "assignment_expression":
+        return None
+    target = left.child_by_field_name("left")
+    while target is not None and target.type == "parenthesized_expression":
+        operands = [child for child in target.named_children if child.type != "comment"]
+        if len(operands) != 1:
+            return None
+        target = operands[0]
+    if target is not None and target.type in {
+        "number_literal",
+        "char_literal",
+        "string_literal",
+        "raw_string_literal",
+        "concatenated_string",
+        "true",
+        "false",
+        "null",
+        "this",
+    }:
+        return target
+    return None
+
+
 def _syntax_diagnostics(root, data: bytes, language: str) -> tuple[dict, ...]:
     """Gather errors and missing syntax before selecting trustworthy method spans."""
     diagnostics = []
@@ -749,23 +779,18 @@ def _syntax_diagnostics(root, data: bytes, language: str) -> tuple[dict, ...]:
                 }
             )
         elif language == "cpp" and node.type == "comma_expression":
-            # The fold-expression rule permits any expression as the assignment
-            # target here. A bare number cannot be assigned to, whereas a call
-            # or overloaded operator can return a reference.
-            left = node.child_by_field_name("left")
-            if left is not None and left.type == "assignment_expression":
-                target = left.child_by_field_name("left")
-                if target is not None and target.type == "number_literal":
-                    diagnostics.append(
-                        {
-                            "severity": "error",
-                            "reason": "invalid assignment target",
-                            "node_type": target.type,
-                            "start_byte": target.start_byte,
-                            "end_byte": target.end_byte,
-                            "start_line": data.count(b"\n", 0, target.start_byte) + 1,
-                        }
-                    )
+            target = _cpp_invalid_comma_target(node)
+            if target is not None:
+                diagnostics.append(
+                    {
+                        "severity": "error",
+                        "reason": "invalid assignment target",
+                        "node_type": target.type,
+                        "start_byte": target.start_byte,
+                        "end_byte": target.end_byte,
+                        "start_line": data.count(b"\n", 0, target.start_byte) + 1,
+                    }
+                )
         elif language == "python" and node.type == "function_definition":
             body = node.child_by_field_name("body")
             if body is not None and not any(
