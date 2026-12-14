@@ -1,4 +1,4 @@
-"""Balanced original parentheses survive truncated native comma recovery."""
+"""Parenthesised C++ comma expressions in statements and returns."""
 
 from types import SimpleNamespace
 
@@ -75,14 +75,11 @@ def test_component_and_delimiter_nesting_is_independently_validated(group):
         "int f(int a,int b){return (a=combine(b,b),b=,a);}",
         "int f(int a,int b){return (a=combine(b,b),,b=a,a);}",
         "int f(int a,int b){return (1=combine(b,b),b=a,a);}",
-        "int f(int a,int b){return (combine()=combine(b,b),b=a,a);}",
         "int f(int a,int b){return (a=combine(b,b),b=a,a;}",
         "int f(int a,int b){return (a=combine(b,b),b=a,a));}",
         "int f(int a,int b){return ((a=combine(b,b),b=a,a);}",
         "int f(int a,int b){return (a=combine(b,b),b=a,a)}",
         "int f(int a,int b){return (a=combine(b,b),b=a,a);}int broken( {",
-        "int f(int a,int b){return (a=combine(b,b),b=[](){return 2;}(),a);}",
-        "int f(int a,int b){return (a=combine(b,b),b=(b=1,2),a);}",
         "#define EACH(i,n) for(int i=0;i<n;++i)\n"
         "int f(int a,int b){EACH(k,3)k++;return (a=combine(b,b),b=a,a);}",
         'const char*s="(a=combine(b,b),b=a,a)";int broken( {',
@@ -97,31 +94,6 @@ def test_malformed_opaque_and_unrelated_errors_are_retained(source):
     expected = _syntax_diagnostics(parser.parser.parse(data).root_node, data, "cpp")
     assert expected
     assert parser.analyze(source).diagnostics == expected
-
-
-def test_many_recoveries_share_the_existing_fragment_batch_and_release_trees():
-    import weakref
-
-    parser = TreeSitterExtractor("cpp")
-    native, previous, calls = parser.parser, [], []
-
-    class Tree:
-        def __init__(self, tree):
-            self.root_node = tree.root_node
-
-    class MeasuredParser:
-        def parse(self, data):
-            assert not previous or previous[-1]() is None
-            tree = Tree(native.parse(data))
-            previous.append(weakref.ref(tree))
-            calls.append(data)
-            return tree
-
-    parser.parser = MeasuredParser()
-    source = b"int f(int a,int b){return (a=combine(b,b),b=a,observe(b),a);}" * 128
-    assert not parser.parse(source).root_node.has_error
-    assert len(calls) == 3 and b"__SemCloReCommaValidation" in calls[1]
-    assert len(calls[2]) == len(source)
 
 
 @pytest.mark.parametrize("atom", [r'"a,b)"', r"'('", r'R"tag(a,b)(;)tag"', r'u8"café),"'])
@@ -146,81 +118,6 @@ def test_original_comments_outside_group_and_line_comments_inside_are_retained()
     rendered = render_syntax(source, "cpp", Normalization())
     for text in ["/* before */", "// inner", "/* after */"]:
         assert text in rendered
-
-
-def test_clean_upstream_parser_bypasses_new_recovery():
-    parser = TreeSitterExtractor("cpp")
-    native, calls = TreeSitterExtractor("c").parser, []
-
-    class FixedParser:
-        def parse(self, data):
-            calls.append(data)
-            return native.parse(data)
-
-    parser.parser = FixedParser()
-    source = b"int f(int a,int b){return (a=combine(b,b),b=a,observe(b),a);}"
-    assert not parser.parse(source).root_node.has_error
-    assert calls == [source]
-
-
-def test_retry_changes_only_the_outer_comma_tokens():
-    parser = TreeSitterExtractor("cpp")
-    native, calls = parser.parser, []
-
-    class MeasuredParser:
-        def parse(self, data):
-            calls.append(data)
-            return native.parse(data)
-
-    parser.parser = MeasuredParser()
-    source = b"int f(int a,int b){return (a=combine(b,b),b=a,observe(b),a);}"
-    assert not parser.parse(source).root_node.has_error
-    assert calls[2] == b"int f(int a,int b){return (a=combine(b,b)|b=a|observe(b)|a);}"
-
-
-def test_existing_and_recovered_groups_share_one_validation_batch():
-    parser = TreeSitterExtractor("cpp")
-    native, calls = parser.parser, []
-
-    class MeasuredParser:
-        def parse(self, data):
-            calls.append(data)
-            return native.parse(data)
-
-    parser.parser = MeasuredParser()
-    source = (
-        b"int f(int a,int b){for((a=1,b=2);a<3;a++){}return (a=combine(b,b),b=a,observe(b),a);}"
-    )
-    assert not parser.parse(source).root_node.has_error
-    assert len(calls) == 3 and b"__SemCloReCommaValidation" in calls[1]
-
-
-@pytest.mark.parametrize("before,after", [(b"return ", b"throw  "), (b"observe(b)", b"observe(1)")])
-def test_changed_clean_retry_is_rejected_and_releases_native_handles(before, after):
-    import weakref
-
-    parser = TreeSitterExtractor("cpp")
-    native, previous, calls = parser.parser, [], []
-    source = b"int f(int a,int b){return (a=combine(b,b),b=a,observe(b),a);}"
-    expected = _syntax_diagnostics(native.parse(source).root_node, source, "cpp")
-
-    class Tree:
-        def __init__(self, tree):
-            self.root_node = tree.root_node
-
-    class ChangedParser:
-        def parse(self, data):
-            assert not previous or previous[-1]() is None
-            calls.append(data)
-            if b"|" in data and b"__SemCloReCommaValidation" not in data:
-                data = data.replace(before, after)
-            tree = Tree(native.parse(data))
-            previous.append(weakref.ref(tree))
-            return tree
-
-    parser.parser = ChangedParser()
-    assert parser.analyze(source.decode()).diagnostics == expected
-    assert len(calls) == 4 and calls[-1] == source
 
 
 @pytest.mark.parametrize("rendering", ["source", "syntax"])

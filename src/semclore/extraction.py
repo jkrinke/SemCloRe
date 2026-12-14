@@ -17,7 +17,6 @@ from dataclasses import dataclass
 from importlib import metadata
 
 from semclore.c_crlf_splices import parse_c_crlf_splices, prepare_c_crlf_splices
-from semclore.cpp_comma import parse_cpp_comma, prepare_cpp_comma
 from semclore.cpp_conditional_label import (
     parse_cpp_conditional_label,
     prepare_cpp_conditional_label,
@@ -247,7 +246,7 @@ class TreeSitterExtractor:
             self.metadata: dict = {
                 "backend": "tree-sitter",
                 "adapter_version": {
-                    "cpp": "23",
+                    "cpp": "24",
                     "c": "7",
                     "python": "3",
                     "rust": "3",
@@ -352,8 +351,8 @@ class TreeSitterExtractor:
         if self.language in {"c", "cpp"}:
             repair = prepare_empty_macros(data, tree.root_node)
             if repair is not None:
-                # Discovery detaches offsets only. The retry uses existing include,
-                # string-splice and comma validation, without re-entering this hook.
+                # Discovery detaches offsets only. The retry uses existing include
+                # and string-splice validation, without re-entering this hook.
                 del tree
                 return parse_empty_macros(self._parse_view, data, repair)
         return tree
@@ -378,13 +377,6 @@ class TreeSitterExtractor:
                 # validation nor the retry retains the failed full native tree.
                 del tree
                 return parse_c_crlf_splices(self.parser, data, splice_plans)
-        if self.language == "cpp":
-            plans = prepare_cpp_comma(data, tree.root_node, _cpp_lexical_spans)
-            if plans:
-                # Plans contain detached offsets/tokens only; release the full
-                # failed tree before validating fragments or retrying the file.
-                del tree
-                return parse_cpp_comma(self.parser, data, plans, _cpp_lexical_spans)
         if self.language == "cpp":
             repair = prepare_cpp_pointer_array(data, tree.root_node, _cpp_lexical_spans)
             if repair is not None:
@@ -722,6 +714,36 @@ def _recover_python_regions(root, data, dialect, methods, lexical, diagnostics):
     )
 
 
+def _cpp_invalid_comma_target(comma):
+    """Reject impossible targets exposed by the permissive fold-expression rule.
+
+    Only inspect the assignment that starts the comma expression. A call,
+    overloaded operator or user-defined literal can return a reference.
+    """
+    left = comma.child_by_field_name("left")
+    if left is None or left.type != "assignment_expression":
+        return None
+    target = left.child_by_field_name("left")
+    while target is not None and target.type == "parenthesized_expression":
+        operands = [child for child in target.named_children if child.type != "comment"]
+        if len(operands) != 1:
+            return None
+        target = operands[0]
+    if target is not None and target.type in {
+        "number_literal",
+        "char_literal",
+        "string_literal",
+        "raw_string_literal",
+        "concatenated_string",
+        "true",
+        "false",
+        "null",
+        "this",
+    }:
+        return target
+    return None
+
+
 def _syntax_diagnostics(root, data: bytes, language: str) -> tuple[dict, ...]:
     """Gather errors and missing syntax before selecting trustworthy method spans."""
     diagnostics = []
@@ -756,6 +778,19 @@ def _syntax_diagnostics(root, data: bytes, language: str) -> tuple[dict, ...]:
                     "location_precision": "enclosing-node",
                 }
             )
+        elif language == "cpp" and node.type == "comma_expression":
+            target = _cpp_invalid_comma_target(node)
+            if target is not None:
+                diagnostics.append(
+                    {
+                        "severity": "error",
+                        "reason": "invalid assignment target",
+                        "node_type": target.type,
+                        "start_byte": target.start_byte,
+                        "end_byte": target.end_byte,
+                        "start_line": data.count(b"\n", 0, target.start_byte) + 1,
+                    }
+                )
         elif language == "python" and node.type == "function_definition":
             body = node.child_by_field_name("body")
             if body is not None and not any(

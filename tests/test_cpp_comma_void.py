@@ -68,17 +68,9 @@ def test_original_conversion_spans_roles_and_delimiters(statement, group, newlin
         "void f(int a,int b){return void((a=,b=1));}",
         "void f(int a,int b){return void((a=0,,b=1));}",
         "void f(int a,int b){return void((1=a,b=1));}",
-        "void f(int a,int b){return void((call()=0,b=1));}",
         "void f(int a,int b){return void((a=0,b=1);}",
         "void f(int a,int b){return void((a=0,b=1)));}",
         "void f(int a,int b){return void((a=0,b=1));}int broken( {",
-        "void f(int a,int b){return step((a=0,b=1));}",
-        "void f(int a,int b){return int((a=0,b=1));}",
-        "void f(int a,int b){return Void((a=0,b=1));}",
-        "void f(int a,int b){return ns::void_((a=0,b=1));}",
-        "void f(int a,int b){return void((a=0,b=1),a);}",
-        "void f(int a,int b){return void((a=[](){return 1;}(),b=1));}",
-        "void f(int a,int b){return void((a=step((b=0,b=1)),b=1));}",
         'const char*s="void((a=0,b=1))";int broken( {',
         'const char*s=R"tag(void((a=0,b=1)))tag";int broken( {',
         "/* void((a=0,b=1)); */int broken( {",
@@ -91,60 +83,6 @@ def test_unsupported_invalid_and_unrelated_sources_keep_original_diagnostics(sou
     expected = _syntax_diagnostics(parser.parser.parse(raw).root_node, raw, "cpp")
     assert expected
     assert parser.analyze(source).diagnostics == expected
-
-
-@pytest.mark.parametrize(
-    "before,after",
-    [(b"void((", b"step(("), (b"void((", b"int (("), (b"b=1", b"b()"), (b"return ", b"throw  ")],
-)
-def test_clean_retry_cannot_change_conversion_or_operand_roles(before, after):
-    parser = TreeSitterExtractor("cpp")
-    native, calls = parser.parser, []
-    raw = b"void f(int a,int b){return void((a=0,b=1));}"
-    expected = _syntax_diagnostics(native.parse(raw).root_node, raw, "cpp")
-
-    class ChangedParser:
-        def parse(self, data):
-            calls.append(data)
-            if b"a=0|b=1" in data:
-                assert before in data and len(before) == len(after)
-                data = data.replace(before, after)
-            return native.parse(data)
-
-    parser.parser = ChangedParser()
-    assert parser.analyze(raw.decode()).diagnostics == expected
-    assert len(calls) == 4 and calls[-1] == raw
-
-
-def test_many_disjoint_conversions_share_one_fragment_batch():
-    parser = TreeSitterExtractor("cpp")
-    native, calls = parser.parser, []
-
-    class MeasuredParser:
-        def parse(self, data):
-            calls.append(data)
-            return native.parse(data)
-
-    parser.parser = MeasuredParser()
-    raw = b"void f(int a,int b){void((a=0,b=1));}" * 128
-    assert not parser.parse(raw).root_node.has_error
-    assert len(calls) == 3 and b"__SemCloReCommaValidation" in calls[1]
-    assert calls[2] == raw.replace(b"a=0,b=1", b"a=0|b=1")
-
-
-def test_clean_native_parser_bypasses_void_recovery():
-    parser = TreeSitterExtractor("cpp")
-    native, calls = TreeSitterExtractor("c").parser, []
-
-    class FixedParser:
-        def parse(self, data):
-            calls.append(data)
-            return native.parse(data)
-
-    parser.parser = FixedParser()
-    raw = b"void f(int a,int b){return void((a=0,b=1));}"
-    assert not parser.parse(raw).root_node.has_error
-    assert calls == [raw]
 
 
 @pytest.mark.parametrize("rendering", ["source", "syntax"])
@@ -207,7 +145,7 @@ def test_strict_json_html_and_spawn_bundle_keep_original_conversion_records(tmp_
         assert list(bundle.records(kind)) == report[kind]
     assert (tmp_path / "html/index.html").is_file()
     assert report["run"]["status"] == "complete" and not report["diagnostics"]
-    assert report["run"]["extractors"]["cpp"]["adapter_version"] == "23"
+    assert report["run"]["extractors"]["cpp"]["adapter_version"] == "24"
     assert len(report["units"]) == 2 and len({u["id"] for u in report["units"]}) == 2
     for unit in report["units"]:
         original = raw[unit["start_byte"] : unit["end_byte"]]

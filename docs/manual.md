@@ -288,156 +288,17 @@ hashes and byte/LF report locations. No source file is trimmed or rewritten, and
 unrelated syntax diagnostics remain. This does not expand macros, render templates
 or supply missing build context. This was introduced in C/C++ adapter version 4.
 
-Introduced in C++ adapter version 5, compatibility also covers recognised parenthesised comma expressions
-in `for` initialisers, for example:
+C++ adapter 24 uses a pinned grammar that parses parenthesised comma
+expressions beginning with an assignment directly. For example, in
+`return (x = f(x), x);` the assignment is the left operand and the final
+`x` is the right operand. This also works in loop controls, initialisers,
+nested calls, lambda expressions and conditional branches. Extraction,
+rendering and classification use the original punctuation and byte ranges.
 
-```cpp
-int f() {
-    int i = 1, j = 0;
-    for ((i = i - 1, j = 0); i >= 0; (i--, j++)) {}
-    return j;
-}
-```
-
-Original parentheses, commas, literals, source hashes and byte/LF spans are retained
-in reports and comparisons. Recovery requires otherwise clean syntax and separately
-validated expression components. It excludes statement expressions/lambda components and assignment
-targets requiring additional type context; uncertain cases keep their diagnostics.
-It neither determines runtime behaviour nor supplies missing declarations or headers.
-Starting with C++ adapter version 7, the same validation also covers parenthesised
-return expressions and conditional-expression branches, including:
-
-```cpp
-int value(int a) { return (a = 1, 2); }
-int choose(int a, bool flag) { return flag ? (a = 1, 2) : (a = 3, 4); }
-```
-
-The parser-only view retains every original comma and grouping delimiter in
-rendered comparisons; it does not substitute binary-operator source text. Original
-token roles, expression and enclosing-context bounds must match the independently
-validated components. Invalid components, unrelated errors and unresolved nested
-comma expressions retain their diagnostics. Variable initialisers and other
-contexts remain outside this conservative workaround. Clean upstream parsers
-bypass it entirely; the compatibility module and its parser call site can be
-removed once replacement grammars pass these regression and negative controls.
-Starting with C++ adapter version 8, it also covers `do`/`while` conditions and
-parenthesised `for` updates:
-
-```cpp
-int controls(int a) {
-    do {} while (a = 1, 0);
-    for (; a < 3; (a = 3, ++a)) {}
-    return a;
-}
-```
-
-These contexts use the same independently validated components and exact
-original-token checks. Loop parentheses, bodies and surrounding fields must
-remain unchanged in the parser view. Other source errors still prevent this conservative
-repair. This does not enable partial repair of mixed-error files.
-
-Starting with C++ adapter version 9, complete parenthesised operands of binary
-operators and pointer dereference/address-of operators are also covered:
-
-```cpp
-int right(int a) { return 1 + (a = 1, 2); }
-int left(int a) { return (a = 1, 2) + 1; }
-int dereference(int *p, int *q) { return *(p = q, p); }
-int **address(int *p, int *q) { return &(p = q, p); }
-```
-
-The original parentheses isolate each operand from surrounding precedence. The
-enclosing operator, operand fields, sibling roles and bounds must remain unchanged,
-as well as every independently validated original token. Direct call arguments,
-variable initialisers and other unary operators remain outside this workaround;
-invalid components, opaque recovery and unrelated errors retain their diagnostics.
-
-Starting with C++ adapter version 13, the same validation also covers a narrow
-paired-error recovery in a complete parenthesised return or expression statement:
-
-```cpp
-int combine(int, int);
-void observe(int);
-int value(int a, int b) {
-    return (a = combine(b, b), b = a, observe(b), a);
-}
-```
-
-The pinned grammar can insert a missing `)` at the first outer comma and then
-reject the original final `)`. Recovery requires balanced original parentheses,
-complete native token coverage and independently valid components. Comments,
-strings, raw strings and nested call/subscript delimiters cannot supply outer
-separators. Both original grouping delimiters and every original comma remain in
-rendering, normalization and classification. The surrounding statement bounds,
-fields and punctuation must survive a clean full-file retry.
-
-This paired-error path excludes template arguments, unresolved nested comma
-failures and unrelated errors. It does not supply missing original parentheses,
-expand macros or establish C++ type correctness. Existing native-clean parses
-still bypass compatibility.
-
-The paired-error path also supports a parenthesised **alternative** in a returned
-conditional expression, including a chain of alternatives with clean conditions
-and other branches. For example:
-
-```cpp
-int f(int x, int y) {
-    return x ? y : (x = f(x, y), y = f(x, y), x);
-}
-```
-
-The pinned grammar can insert a close at the first outer comma and reject the
-original final close. Recovery preserves the conditional fields, original return
-boundary, prefix token roles and complete original group. Each component must
-parse independently, and the full retry must be clean. This does not infer missing
-source parentheses or repair arbitrary conditional branches. Crossed delimiters,
-erroneous conditions/other branches and unrelated errors retain diagnostics.
-C++ extraction adapter 14 records this extension; representation formats and
-thresholds are unchanged.
-
-Some sized-return friend headers already parse without errors, for example:
-
-```cpp
-struct V {
-    unsigned long friend value(V a) { return 1; }
-};
-```
-
-The pinned C++ grammar can incorrectly label `friend` as a type name in this
-header. C++ extraction adapter 15 preserves it as a keyword during identifier
-normalization, syntax rendering and clone classification. The same correction
-applies to a complete friend function declaration with this sized-return shape
-when analysing a whole file. Ordinary type names, comments and literal contents
-remain unchanged, and C identifiers named `friend` keep their identifier role.
-
-An extracted friend definition needs its verified original class context for
-syntax rendering, including when the isolated fragment appears to parse cleanly.
-The detector supplies this context; direct rendering callers must supply the
-exact original source and byte span through `source_context`. No class wrapper
-or intended declaration is inferred. Original source hashes, byte/line spans and
-diagnostics remain authoritative. Corrected roles can change identifier-normalized
-comparison text or clone labels; pin adapter 15 when comparing with prior results.
-
-Starting with C++ adapter version 18, compatibility also covers a functional
-`void` conversion used directly in a return or expression statement, with one
-explicitly parenthesised comma operand:
-
-```cpp
-void finish(int a, int b) { return void((a = 0, b = 1)); }
-void observe(int a, int b) { void((a = 0, b = 1)); }
-```
-
-The `void` keyword, both pairs of parentheses, original commas, comments and
-source locations remain intact. The retry must preserve the conversion's argument
-field and its enclosing return/expression statement as well as independently
-validated operand tokens and roles. This does not enable ordinary function-call
-arguments, other functional type conversions, multiple arguments, unresolved
-nested comma errors or conversions in other enclosing contexts. Unsupported or
-malformed cases retain their original diagnostics; syntax acceptance does not
-establish C++ type validity.
-
-This comma-expression repair does not apply to C and does not validate C++ types
-or expand macros. Existing locked studies keep their pinned adapter identities.
+In this comma context, SemCloRe diagnoses assignments to built-in literals
+or `this`, including parenthesised targets such as `((1) = x, x)`. Calls and overloaded operators can return references. Syntax
+acceptance alone does not establish type correctness. This change applies
+only to C++ and leaves locked study snapshots unchanged.
 
 ### Non-leading C++ friend definitions
 
@@ -962,7 +823,7 @@ retain diagnostics. Clean parser results are unchanged, including cases where a
 compiler might reject syntax accepted by the grammar: this is not full compiler
 validation. Reports record C adapter5 / C++ adapter6; no switch is required.
 
-The pinned `tree-sitter-cpp==0.23.4` and `tree-sitter-java==0.23.5` grammars
+The pinned `tree-sitter-cpp==0.23.4+semclore.1` and `tree-sitter-java==0.23.5` grammars
 can reject valid source. For example, the C++ grammar rejects scalar pointer
 allocation such as `new int*`, and pointer arrays such as:
 

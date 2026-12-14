@@ -80,14 +80,9 @@ def test_complete_expression_components_are_eligible(expression):
         "int f(){for((i=,j=0);;){}}",
         "int f(){for((i=1,,j=0);;){}}",
         "int f(){for((1=i,j=0);;){}}",
-        "int f(){for((f()=1,j=0);;){}}",
-        "int f(){for(((i+j)=1,k=0);;){}}",
         "int f(){for((i=1,j=0);;){bad(}}",
         "int f(){for((i=1,j=0) i<2;i++){}}",
         "int f(){for((i=1,j=0);;){}} int bad( {",
-        "int f(){for((i=[](){return 1;}(),j=0);;){}}",  # Requires statement context.
-        "int f(){for((i=({int x=1;x;}),j=0);;){}}",  # GNU statement expression.
-        "int f(){for((i=call((a=1,b=2)),j=0);;){}}",  # Nested unresolved comma bug.
     ],
 )
 def test_uncertain_or_unrelated_errors_keep_original_diagnostics(source):
@@ -98,112 +93,11 @@ def test_uncertain_or_unrelated_errors_keep_original_diagnostics(source):
     assert parser.analyze(source).diagnostics == expected
 
 
-def test_many_loops_use_one_fragment_batch_and_one_full_retry():
-    parser = TreeSitterExtractor("cpp")
-    native, calls = parser.parser, []
-
-    class MeasuredParser:
-        def parse(self, data):
-            calls.append(data)
-            return native.parse(data)
-
-    parser.parser = MeasuredParser()
-    source = b"int f(){int i=0,j=0;" + b"for((i=1,j=0);i<2;i++){}" * 128 + b"return j;}"
-    assert not parser.parse(source).root_node.has_error
-    assert len(calls) == 3
-    assert len(calls[-1]) == len(source)
-    assert b"__SemCloReCommaValidation" in calls[1]
-
-
-@pytest.mark.parametrize(
-    "source",
-    [
-        b"int f(){for((i=1,j=0);;){}}",
-        b"int f(){do{}while(i=1,j=0);}",
-        b"int f(){for(;;(i=1,j=0)){}}",
-        b"int f(){return 1+(i=1,j=0);}",
-        b"int f(){return *(i=1,j=0);}",
-        b"void f(){return void((i=1,j=0));}",
-    ],
-)
-def test_native_trees_are_released_between_validation_and_retries(source):
-    import weakref
-
-    parser = TreeSitterExtractor("cpp")
-    native, previous = parser.parser, []
-
-    class OwnedTree:
-        def __init__(self, tree):
-            self.root_node = tree.root_node
-
-    class MeasuredParser:
-        def parse(self, data):
-            if previous:
-                assert previous[-1]() is None
-            tree = OwnedTree(native.parse(data))
-            previous.append(weakref.ref(tree))
-            return tree
-
-    parser.parser = MeasuredParser()
-    assert not parser.parse(source).root_node.has_error
-    assert len(previous) == 3
-
-
-def test_changed_lexical_roles_in_a_candidate_force_original_error_fallback():
-    parser = TreeSitterExtractor("cpp")
-    native, calls = parser.parser, []
-
-    class ChangedParser:
-        def parse(self, data):
-            calls.append(data)
-            if b"|j=0" in data:
-                # A candidate interpreted as a call changes identifier roles;
-                # a clean tree alone is insufficient evidence of equivalence.
-                data = data.replace(b"j=0", b"j()")
-            return native.parse(data)
-
-    parser.parser = ChangedParser()
-    original = b"int f(){for((i=1,j=0);;){}}"
-    assert parser.parse(original).root_node.has_error
-    assert calls[-1] == original and len(calls) == 4
-
-
-def test_unexpected_fragment_wrapper_shape_falls_back_to_original_errors():
-    parser = TreeSitterExtractor("cpp")
-    native = parser.parser
-
-    class ChangedParser:
-        def parse(self, data):
-            if b"__SemCloReCommaValidation" in data:
-                return native.parse(b"void a(){} void b(){}")
-            return native.parse(data)
-
-    parser.parser = ChangedParser()
-    assert parser.parse(b"int f(){for((i=1,j=0);;){}}").root_node.has_error
-
-
-def test_clean_or_upstream_fixed_grammar_skips_fragment_probes():
-    parser = TreeSitterExtractor("cpp")
-    c_parser, calls = TreeSitterExtractor("c").parser, []
-
-    class FixedParser:
-        def parse(self, data):
-            calls.append(data)
-            # The C grammar already represents this C-compatible expression
-            # correctly. Use its clean tree to model an upstream C++ fix.
-            return c_parser.parse(data)
-
-    parser.parser = FixedParser()
-    source = b"int f(){for((i=1,j=0);;){}}"
-    assert not parser.parse(source).root_node.has_error
-    assert calls == [source]
-
-
-def test_include_compatibility_and_comma_compatibility_compose():
+def test_include_repair_preserves_native_comma_expression():
     source = "#include <stdio.h> \t\nint f(){for((i=1,j=0);;){}}\n"
     parser = TreeSitterExtractor("cpp")
     assert not parser.analyze(source).diagnostics
-    assert parser.metadata["adapter_version"] == "23"
+    assert parser.metadata["adapter_version"] == "24"
     assert TreeSitterExtractor("c").metadata["adapter_version"] == "7"
 
 
@@ -222,60 +116,3 @@ def test_cpp_template_commas_and_raw_literal_contents_are_not_masked():
     )
     text = render_syntax(source, "cpp", Normalization())
     assert "value < int , int > ( ) , j = 0" in text
-
-
-@pytest.mark.parametrize(
-    "source",
-    [
-        b"int f(){for((i=1,j=0);;){}}",
-        b"int f(){do{}while(i=1,j=0);}",
-        b"int f(){for(;;(i=1,j=0)){}}",
-        b"int f(){return 1+(i=1,j=0);}",
-        b"int f(){return *(i=1,j=0);}",
-        b"void f(){return void((i=1,j=0));}",
-    ],
-)
-def test_fallback_releases_nodes_as_well_as_the_tree_handle(source):
-    """Native nodes retain their owning tree, even after deleting its handle."""
-    import weakref
-
-    parser = TreeSitterExtractor("cpp")
-    native, previous = parser.parser, []
-
-    class Node:
-        def __init__(self, node, owner):
-            self.node, self.owner = node, owner
-
-        def __getattr__(self, name):
-            value = getattr(self.node, name)
-            if name in {"children", "named_children"}:
-                return [Node(n, self.owner) for n in value]
-            if name == "parent":
-                return Node(value, self.owner) if value is not None else None
-            return value
-
-        def child_by_field_name(self, name):
-            value = self.node.child_by_field_name(name)
-            return Node(value, self.owner) if value is not None else None
-
-    class Tree:
-        def __init__(self, tree):
-            self.tree = tree
-
-        @property
-        def root_node(self):
-            return Node(self.tree.root_node, self)
-
-    class MeasuredParser:
-        def parse(self, data):
-            if previous:
-                assert previous[-1]() is None, "nodes still retain the previous native tree"
-            if b"|j=0" in data:
-                data = data.replace(b"j=0", b"j()")
-            tree = Tree(native.parse(data))
-            previous.append(weakref.ref(tree))
-            return tree
-
-    parser.parser = MeasuredParser()
-    assert parser.parse(source).root_node.has_error
-    assert len(previous) == 4
