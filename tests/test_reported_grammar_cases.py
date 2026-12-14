@@ -123,3 +123,55 @@ def test_typescript_control_units(tmp_path, capsys, suffix, method):
 def test_malformed_export_still_partial(tmp_path, capsys):
     code, report = extract(tmp_path, capsys, "ts", "export type * from ;\n")
     assert code == 3 and report["diagnostics"]
+
+
+@pytest.mark.parametrize("options", [(), ("--python-dialect", "python3")])
+def test_python_starred_operands(tmp_path, capsys, options):
+    methods = {
+        "subscript": "def subscript(array, items):\n    return array[*(item for item in items)]",
+        "assignment": (
+            "def assignment(endpoint):\n    host, *rest = endpoint, *[]\n    return host, rest"
+        ),
+        "returned": "def returned(items):\n    return *[None] * 3, *items",
+    }
+    source = "# café\n" + "\n\n".join(methods.values()) + "\n"
+    code, report = extract(tmp_path, capsys, "py", source, *options)
+    assert code == 0 and not report["diagnostics"]
+    assert sorted(unit["name"] for unit in report["units"]) == sorted(methods)
+    for unit in report["units"]:
+        check_unit(unit, source, methods[unit["name"]])
+
+
+def test_python_star_unpacks_entire_product():
+    # A clean tree with multiplication outside the splat would change the operand.
+    source = b"def f(items):\n    return *[None] * 3, *items\n"
+    function = TreeSitterExtractor("python").parse(source).root_node.named_children[0]
+    statement = function.child_by_field_name("body").named_children[0]
+    first, second = statement.named_children[0].named_children
+    assert first.type == second.type == "list_splat"
+    (operand,) = first.named_children
+    assert operand.type == "binary_operator"
+    assert source[operand.start_byte : operand.end_byte] == b"[None] * 3"
+
+
+@pytest.mark.parametrize(
+    "body,options",
+    [
+        ("return *[None] *, *items", ()),
+        ("return *[None] *, *items", ("--python-dialect", "python3")),
+        ("return *[None] * 3, *items", ("--python-dialect", "python2")),
+    ],
+)
+def test_invalid_or_out_of_dialect_starred_return(tmp_path, capsys, body, options):
+    source = f"def f(items):\n    {body}\n"
+    code, report = extract(tmp_path, capsys, "py", source, *options)
+    assert code == 3 and not report["units"]
+    assert any(d["severity"] == "error" for d in report["diagnostics"])
+
+
+def test_python2_call_unpacking(tmp_path, capsys):
+    method = "def f(items):\n    print items\n    return g(*items)"
+    code, report = extract(tmp_path, capsys, "py", method + "\n", "--python-dialect", "python2")
+    assert code == 0 and not report["diagnostics"]
+    (unit,) = report["units"]
+    check_unit(unit, method + "\n", method)
