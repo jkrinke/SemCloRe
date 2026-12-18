@@ -100,7 +100,7 @@ tree-sitter-python @ https://github.com/jkrinke/tree-sitter-python/archive/9cae2
 tree-sitter-rust==0.24.2
 tree-sitter-typescript @ https://github.com/jkrinke/tree-sitter-typescript/archive/372ca0a929458cffd34d548c66599ba57fd5d952.tar.gz
 truststore==0.10.5
-typer==0.27.3
+typer==0.29.3
 typing-inspection==0.4.4
 typing_extensions==4.16.0
 tzdata==2026.6
